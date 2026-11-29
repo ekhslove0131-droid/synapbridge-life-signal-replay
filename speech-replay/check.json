@@ -1,0 +1,12 @@
+{
+  "chrome": "157.0.8103.80",
+  "requests": 0,
+  "errors": [],
+  "checks": [
+    "English and Korean source recordings remain independent of interface language",
+    "Four teacher-selected questions, their activities and observation criteria",
+    "Saved original turn, before/during/after samples and separate plan per lesson",
+    "20s playback, clipped replay, source sample gap, 390px layout",
+    "Main app and review automatically select Korean for ko-KR and fall back to English for fr-FR; links preserve UI choice"
+  ]
+}

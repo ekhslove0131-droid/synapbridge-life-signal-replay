@@ -1,0 +1,831 @@
+{
+  "generatedAt": "2026-11-26T10:05:16.023Z",
+  "sampleRateHz": 16000,
+  "format": "16-bit mono PCM WAV (16 kHz bundle-optimized)",
+  "totalCases": 10,
+  "totalWavBytes": 1111416,
+  "voiceEngines": {
+    "en": "en-US-AnaNeural (Microsoft Edge Neural Child Voice · 16kHz PCM)",
+    "ko": "ko-KR-SunHiNeural (Microsoft Edge Neural Voice · Child Prosody +28Hz · 16kHz PCM)"
+  },
+  "coarticulationSplicing": {
+    "phraseSynthesized": "on the chef?",
+    "detectedFricativeOnsetSec": 0.322,
+    "method": "Detected /ʃ/ onset via 14ms sliding-window Zero-Crossing Rate jump (>3000 Hz), snapped cut to zero-crossing 18ms prior, and spliced with 145ms 'sh-' false start + full 'shef?' target."
+  },
+  "ethicsNote": "100% synthetic neural speech waveforms modeling published clinical/corpus error patterns (PhonBank/ASDBank). Zero real child audio used.",
+  "cases": {
+    "EN-01": {
+      "file": "/mnt/d/Projects/Mac-20261110/apps/signal-replay-demo/synapbridge-design/speech-replay/case-en-01-child.wav",
+      "relativePath": "speech-replay/case-en-01-child.wav",
+      "voice": "en-US-AnaNeural (Microsoft Edge Neural Child Voice · 16kHz PCM)",
+      "bottleneckClass": "01_overload_refusal",
+      "cumulativeStressScore": 84,
+      "transcriptDisplay": "... uh-uh, no...",
+      "phoneticRealization": "[0.75s exhalation sigh] → [ʔʌ.ʔʌː] → [0.28s] → [noʊ↘]",
+      "totalDurationSec": 2.465,
+      "byteLength": 78908,
+      "segments": [
+        {
+          "id": "p1_overload_sigh",
+          "label": "Pre-Prompt Overload Latency + Exhalation Sigh (0.75s)",
+          "phoneticTarget": "[0.75s sigh · Cumulative Stress 84/100]",
+          "startSec": 0,
+          "endSec": 0.75,
+          "durationSec": 0.75,
+          "rmsDb": -65.2,
+          "peakNorm": 0.003,
+          "zeroCrossingRateHz": 2841
+        },
+        {
+          "id": "p2_vocal_refusal_1",
+          "label": "Low-Energy Withdrawal Vocalization ('uh-uh...')",
+          "phoneticTarget": "[ʔʌ.ʔʌː]",
+          "startSec": 0.75,
+          "endSec": 1.354,
+          "durationSec": 0.604,
+          "rmsDb": -19,
+          "peakNorm": 0.41,
+          "zeroCrossingRateHz": 2106
+        },
+        {
+          "id": "p3_micro_gap",
+          "label": "Sensory Avoidance Pause (0.28s)",
+          "phoneticTarget": "[0.28s pause]",
+          "startSec": 1.354,
+          "endSec": 1.634,
+          "durationSec": 0.28,
+          "rmsDb": -81.9,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2786
+        },
+        {
+          "id": "p4_vocal_refusal_2",
+          "label": "Defensive Refusal ('no...')",
+          "phoneticTarget": "[noʊ↘]",
+          "startSec": 1.634,
+          "endSec": 2.164,
+          "durationSec": 0.53,
+          "rmsDb": -21.8,
+          "peakNorm": 0.337,
+          "zeroCrossingRateHz": 1305
+        },
+        {
+          "id": "p5_tail",
+          "label": "Post-Refusal Acoustic Tail (0.30s)",
+          "phoneticTarget": "[0.30s tail]",
+          "startSec": 2.164,
+          "endSec": 2.465,
+          "durationSec": 0.301,
+          "rmsDb": -82.1,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2900
+        }
+      ]
+    },
+    "EN-02": {
+      "file": "/mnt/d/Projects/Mac-20261110/apps/signal-replay-demo/synapbridge-design/speech-replay/case-en-02-child.wav",
+      "relativePath": "speech-replay/case-en-02-child.wav",
+      "voice": "en-US-AnaNeural (Microsoft Edge Neural Child Voice · 16kHz PCM)",
+      "bottleneckClass": "02_syntax_comprehension",
+      "cumulativeStressScore": 28,
+      "transcriptDisplay": "... um ... blue one where?",
+      "phoneticRealization": "[1.80s pause] → [ɐmː] → [0.32s] → [bluː wʌn wɛɹ↗]",
+      "totalDurationSec": 4.385,
+      "byteLength": 140372,
+      "segments": [
+        {
+          "id": "p1_syntax_silence",
+          "label": "1.80s 2-Clause Working-Memory Latency + Breath",
+          "phoneticTarget": "[1.80s silence · Frontal Theta +2.25z]",
+          "startSec": 0,
+          "endSec": 1.8,
+          "durationSec": 1.8,
+          "rmsDb": -76.2,
+          "peakNorm": 0.002,
+          "zeroCrossingRateHz": 2981
+        },
+        {
+          "id": "p2_filler",
+          "label": "Comprehension Check Filler ('um...')",
+          "phoneticTarget": "[ɐmː]",
+          "startSec": 1.8,
+          "endSec": 2.396,
+          "durationSec": 0.596,
+          "rmsDb": -21.6,
+          "peakNorm": 0.334,
+          "zeroCrossingRateHz": 1410
+        },
+        {
+          "id": "p3_clause_pause",
+          "label": "Clause Reconstruction Pause (0.32s)",
+          "phoneticTarget": "[0.32s pause]",
+          "startSec": 2.396,
+          "endSec": 2.716,
+          "durationSec": 0.32,
+          "rmsDb": -82.3,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2944
+        },
+        {
+          "id": "p4_clarification_query",
+          "label": "Intact-Phonology Locative Query ('blue one where?')",
+          "phoneticTarget": "[bluː wʌn wɛɹ↗] (clear articulation, syntax overload)",
+          "startSec": 2.716,
+          "endSec": 4.085,
+          "durationSec": 1.369,
+          "rmsDb": -20.2,
+          "peakNorm": 0.509,
+          "zeroCrossingRateHz": 1457
+        },
+        {
+          "id": "p5_tail",
+          "label": "Post-Utterance Tail (0.30s)",
+          "phoneticTarget": "[0.30s tail]",
+          "startSec": 4.085,
+          "endSec": 4.385,
+          "durationSec": 0.3,
+          "rmsDb": -82.1,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2900
+        }
+      ]
+    },
+    "EN-03": {
+      "file": "/mnt/d/Projects/Mac-20261110/apps/signal-replay-demo/synapbridge-design/speech-replay/case-en-03-child.wav",
+      "relativePath": "speech-replay/case-en-03-child.wav",
+      "voice": "en-US-AnaNeural (Microsoft Edge Neural Child Voice · 16kHz PCM)",
+      "bottleneckClass": "03_lexical_retrieval",
+      "cumulativeStressScore": 36,
+      "transcriptDisplay": "... put it on ... uh ... that thing",
+      "phoneticRealization": "[0.55s] → [pʊt ɪt ɑn] → [0.65s search] → [ʌː] → [0.48s] → [ðæt θɪŋ]",
+      "totalDurationSec": 3.97,
+      "byteLength": 127090,
+      "segments": [
+        {
+          "id": "p1_initial_pause",
+          "label": "Initial Readiness Pause (0.55s)",
+          "phoneticTarget": "[0.55s pause · syntax understood]",
+          "startSec": 0,
+          "endSec": 0.55,
+          "durationSec": 0.55,
+          "rmsDb": -71.6,
+          "peakNorm": 0.002,
+          "zeroCrossingRateHz": 2858
+        },
+        {
+          "id": "p2_verb_carrier",
+          "label": "Intact Verb + Preposition Frame ('put it on...')",
+          "phoneticTarget": "[pʊt ɪt ɑn]",
+          "startSec": 0.55,
+          "endSec": 1.379,
+          "durationSec": 0.829,
+          "rmsDb": -20.2,
+          "peakNorm": 0.488,
+          "zeroCrossingRateHz": 1852
+        },
+        {
+          "id": "p3_lexical_search_gap1",
+          "label": "Noun Retrieval Block Pause 1 (0.65s)",
+          "phoneticTarget": "[0.65s lexical search · Theta/Beta sustained]",
+          "startSec": 1.379,
+          "endSec": 2.029,
+          "durationSec": 0.65,
+          "rmsDb": -81.9,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2848
+        },
+        {
+          "id": "p4_search_filler",
+          "label": "Word-Finding Filler ('uh...')",
+          "phoneticTarget": "[ʌː]",
+          "startSec": 2.029,
+          "endSec": 2.445,
+          "durationSec": 0.416,
+          "rmsDb": -20.9,
+          "peakNorm": 0.341,
+          "zeroCrossingRateHz": 2276
+        },
+        {
+          "id": "p5_lexical_search_gap2",
+          "label": "Noun Retrieval Block Pause 2 (0.48s)",
+          "phoneticTarget": "[0.48s lexical search]",
+          "startSec": 2.445,
+          "endSec": 2.925,
+          "durationSec": 0.48,
+          "rmsDb": -82.2,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 3096
+        },
+        {
+          "id": "p6_deictic_circumlocution",
+          "label": "Deictic Pronoun Substitution ('that thing')",
+          "phoneticTarget": "[ðæt θɪŋ] (target noun 'shelf' Circumlocuted)",
+          "startSec": 2.925,
+          "endSec": 3.67,
+          "durationSec": 0.745,
+          "rmsDb": -21,
+          "peakNorm": 0.555,
+          "zeroCrossingRateHz": 2895
+        },
+        {
+          "id": "p7_tail",
+          "label": "Post-Utterance Tail (0.30s)",
+          "phoneticTarget": "[0.30s tail]",
+          "startSec": 3.67,
+          "endSec": 3.97,
+          "durationSec": 0.3,
+          "rmsDb": -82.1,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2900
+        }
+      ]
+    },
+    "EN-04": {
+      "file": "/mnt/d/Projects/Mac-20261110/apps/signal-replay-demo/synapbridge-design/speech-replay/case-en-04-child.wav",
+      "relativePath": "speech-replay/case-en-04-child.wav",
+      "voice": "en-US-AnaNeural (Microsoft Edge Neural Child Voice · 16kHz PCM)",
+      "bottleneckClass": "04_phonological_motor",
+      "cumulativeStressScore": 31,
+      "transcriptDisplay": "w-wabbit... rabbit",
+      "phoneticRealization": "[0.45s] → [wəʔ] (150ms) → [ˈwæb.ɪt] (/r/→[w]) → [0.36s] → [ˈɹæb.ɪt]",
+      "totalDurationSec": 2.439,
+      "byteLength": 78096,
+      "segments": [
+        {
+          "id": "p1_fast_onset",
+          "label": "Immediate Naming Latency (0.45s · No Syntax Load)",
+          "phoneticTarget": "[0.45s prompt onset · Theta low +0.65z]",
+          "startSec": 0,
+          "endSec": 0.45,
+          "durationSec": 0.45,
+          "rmsDb": -70.7,
+          "peakNorm": 0.002,
+          "zeroCrossingRateHz": 3140
+        },
+        {
+          "id": "p2_glide_false_start",
+          "label": "Labial-Velar Glide Onset Block ('w-')",
+          "phoneticTarget": "[wəʔ] (150ms /r/ → [w] onset hesitation)",
+          "startSec": 0.45,
+          "endSec": 0.6,
+          "durationSec": 0.15,
+          "rmsDb": -20.1,
+          "peakNorm": 0.377,
+          "zeroCrossingRateHz": 1519
+        },
+        {
+          "id": "p3_micro_reset",
+          "label": "Articulatory Reset Gap (0.13s)",
+          "phoneticTarget": "[0.13s gap]",
+          "startSec": 0.6,
+          "endSec": 0.73,
+          "durationSec": 0.13,
+          "rmsDb": -82.4,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 3138
+        },
+        {
+          "id": "p4_glided_attempt",
+          "label": "Liquid Gliding Substitution ('wabbit')",
+          "phoneticTarget": "[ˈwæb.ɪt] (/r/ → [w] gliding · Beta/Alpha +2.18z)",
+          "startSec": 0.73,
+          "endSec": 1.253,
+          "durationSec": 0.523,
+          "rmsDb": -19.1,
+          "peakNorm": 0.535,
+          "zeroCrossingRateHz": 1473
+        },
+        {
+          "id": "p5_self_repair_gap",
+          "label": "Tongue Retroflexion Prep Pause (0.36s)",
+          "phoneticTarget": "[0.36s articulatory repair prep]",
+          "startSec": 1.253,
+          "endSec": 1.613,
+          "durationSec": 0.36,
+          "rmsDb": -82.5,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2964
+        },
+        {
+          "id": "p6_repaired_target",
+          "label": "Self-Repaired Alveolar Approximant ('rabbit')",
+          "phoneticTarget": "[ˈɹæb.ɪt] (successful /r/ target -> rapid EDA recovery)",
+          "startSec": 1.613,
+          "endSec": 2.139,
+          "durationSec": 0.526,
+          "rmsDb": -17.5,
+          "peakNorm": 0.603,
+          "zeroCrossingRateHz": 1760
+        },
+        {
+          "id": "p7_tail",
+          "label": "Post-Utterance Tail (0.30s)",
+          "phoneticTarget": "[0.30s tail]",
+          "startSec": 2.139,
+          "endSec": 2.439,
+          "durationSec": 0.3,
+          "rmsDb": -82.1,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2900
+        }
+      ]
+    },
+    "EN-05": {
+      "file": "/mnt/d/Projects/Mac-20261110/apps/signal-replay-demo/synapbridge-design/speech-replay/case-en-05-child.wav",
+      "relativePath": "speech-replay/case-en-05-child.wav",
+      "voice": "en-US-AnaNeural (Microsoft Edge Neural Child Voice · 16kHz PCM)",
+      "bottleneckClass": "05_dual_load_carryover",
+      "cumulativeStressScore": 78,
+      "transcriptDisplay": "... um ... on the sh-shef?",
+      "phoneticRealization": "[1.80s pause] → [ɐmː] → [0.34s] → [ɑn ðə] (coarticulated) → [ʃːʔ] → [0.14s] → [ʃɛf↗]",
+      "totalDurationSec": 4.338,
+      "byteLength": 138870,
+      "segments": [
+        {
+          "id": "p1_cognitive_silence",
+          "label": "1.80s Pre-Utterance Cognitive Latency + Pre-phonatory Breath",
+          "phoneticTarget": "[1.80s silence · Stage ③ 2nd-clause working-memory load]",
+          "startSec": 0,
+          "endSec": 1.8,
+          "durationSec": 1.8,
+          "rmsDb": -76.2,
+          "peakNorm": 0.002,
+          "zeroCrossingRateHz": 2981
+        },
+        {
+          "id": "p2_hesitation_filler",
+          "label": "Hesitation Filler ('um...')",
+          "phoneticTarget": "[ɐmː]",
+          "startSec": 1.8,
+          "endSec": 2.396,
+          "durationSec": 0.596,
+          "rmsDb": -21.8,
+          "peakNorm": 0.324,
+          "zeroCrossingRateHz": 1370
+        },
+        {
+          "id": "p3_retrieval_pause",
+          "label": "Lexical Retrieval Micro-Pause (0.34s)",
+          "phoneticTarget": "[0.34s pause]",
+          "startSec": 2.396,
+          "endSec": 2.736,
+          "durationSec": 0.34,
+          "rmsDb": -81.6,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2653
+        },
+        {
+          "id": "p4_prepositional_carrier",
+          "label": "Coarticulated Prepositional Carrier ('on the' sliced before /ʃ/)",
+          "phoneticTarget": "[ɑn ðə] (coarticulated from 'on the chef?')",
+          "startSec": 2.736,
+          "endSec": 3.04,
+          "durationSec": 0.304,
+          "rmsDb": -21,
+          "peakNorm": 0.303,
+          "zeroCrossingRateHz": 1674
+        },
+        {
+          "id": "p5_interword_gap",
+          "label": "Pre-Target Articulatory Prep (0.08s)",
+          "phoneticTarget": "[0.08s gap]",
+          "startSec": 3.04,
+          "endSec": 3.12,
+          "durationSec": 0.08,
+          "rmsDb": -81.2,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2238
+        },
+        {
+          "id": "p6_fricative_false_start",
+          "label": "Initial Fricative False Start ('sh-')",
+          "phoneticTarget": "[ʃːʔ] (145ms onset prolongation before cutoff)",
+          "startSec": 3.12,
+          "endSec": 3.265,
+          "durationSec": 0.145,
+          "rmsDb": -23.2,
+          "peakNorm": 0.294,
+          "zeroCrossingRateHz": 7972
+        },
+        {
+          "id": "p7_glottal_reset_gap",
+          "label": "Articulatory Reset Micro-Gap (0.14s)",
+          "phoneticTarget": "[0.14s glottal reset]",
+          "startSec": 3.265,
+          "endSec": 3.405,
+          "durationSec": 0.14,
+          "rmsDb": -82.4,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2957
+        },
+        {
+          "id": "p8_cluster_reduced_target",
+          "label": "Coda Cluster Reduction Target ('shef?' · /lf/ -> /f/)",
+          "phoneticTarget": "[ʃɛf↗] (lateral /l/ omitted in final /lf/ cluster)",
+          "startSec": 3.405,
+          "endSec": 3.988,
+          "durationSec": 0.583,
+          "rmsDb": -23.1,
+          "peakNorm": 0.467,
+          "zeroCrossingRateHz": 5365
+        },
+        {
+          "id": "p9_post_utterance_tail",
+          "label": "Post-Utterance Acoustic Tail (0.35s)",
+          "phoneticTarget": "[0.35s tail -> Stage ⑤ +5s residual EDA non-recovery]",
+          "startSec": 3.988,
+          "endSec": 4.338,
+          "durationSec": 0.35,
+          "rmsDb": -81.8,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2800
+        }
+      ]
+    },
+    "KO-01": {
+      "file": "/mnt/d/Projects/Mac-20261110/apps/signal-replay-demo/synapbridge-design/speech-replay/case-ko-01-child.wav",
+      "relativePath": "speech-replay/case-ko-01-child.wav",
+      "voice": "ko-KR-SunHiNeural (Microsoft Edge Neural Voice · Child Prosody +28Hz · 16kHz PCM)",
+      "bottleneckClass": "01_overload_refusal",
+      "cumulativeStressScore": 84,
+      "transcriptDisplay": "... 으응, 안 해...",
+      "phoneticRealization": "[0.75s 과부하 한숨] → [ɯ.ɯŋ↘] → [0.26s] → [an hɛ↘]",
+      "totalDurationSec": 2.634,
+      "byteLength": 84340,
+      "segments": [
+        {
+          "id": "p1_overload_sigh",
+          "label": "자극 전 과부하 한숨 및 회피 지연 (0.75s)",
+          "phoneticTarget": "[0.75s 한숨 · 누적 스트레스 84/100]",
+          "startSec": 0,
+          "endSec": 0.75,
+          "durationSec": 0.75,
+          "rmsDb": -65.2,
+          "peakNorm": 0.003,
+          "zeroCrossingRateHz": 2841
+        },
+        {
+          "id": "p2_vocal_refusal_1",
+          "label": "감각 방어 거부 발성 ('으응,')",
+          "phoneticTarget": "[ɯ.ɯŋ↘]",
+          "startSec": 0.75,
+          "endSec": 1.528,
+          "durationSec": 0.778,
+          "rmsDb": -16.9,
+          "peakNorm": 0.459,
+          "zeroCrossingRateHz": 450
+        },
+        {
+          "id": "p3_micro_gap",
+          "label": "회피 휴지 (0.26s)",
+          "phoneticTarget": "[0.26s 휴지]",
+          "startSec": 1.528,
+          "endSec": 1.788,
+          "durationSec": 0.26,
+          "rmsDb": -81.9,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2742
+        },
+        {
+          "id": "p4_vocal_refusal_2",
+          "label": "과제 거부 발화 ('안 해...')",
+          "phoneticTarget": "[an hɛ↘]",
+          "startSec": 1.788,
+          "endSec": 2.334,
+          "durationSec": 0.546,
+          "rmsDb": -20.1,
+          "peakNorm": 0.312,
+          "zeroCrossingRateHz": 1147
+        },
+        {
+          "id": "p5_tail",
+          "label": "발화 후 잔향 (0.30s)",
+          "phoneticTarget": "[0.30s 잔향]",
+          "startSec": 2.334,
+          "endSec": 2.634,
+          "durationSec": 0.3,
+          "rmsDb": -82.1,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2900
+        }
+      ]
+    },
+    "KO-02": {
+      "file": "/mnt/d/Projects/Mac-20261110/apps/signal-replay-demo/synapbridge-design/speech-replay/case-ko-02-child.wav",
+      "relativePath": "speech-replay/case-ko-02-child.wav",
+      "voice": "ko-KR-SunHiNeural (Microsoft Edge Neural Voice · Child Prosody +28Hz · 16kHz PCM)",
+      "bottleneckClass": "02_syntax_comprehension",
+      "cumulativeStressScore": 28,
+      "transcriptDisplay": "... 어 ... 파란 건 어디요?",
+      "phoneticRealization": "[1.80s 침묵] → [ʌː] → [0.32s] → [pʰa.ɾan gʌn ʌ.di.jo↗]",
+      "totalDurationSec": 4.13,
+      "byteLength": 132212,
+      "segments": [
+        {
+          "id": "p1_syntax_silence",
+          "label": "1.80s 2절 구문 해석 침묵 지연 + 흡기",
+          "phoneticTarget": "[1.80s 침묵 · 전두 세타 +2.25z]",
+          "startSec": 0,
+          "endSec": 1.8,
+          "durationSec": 1.8,
+          "rmsDb": -76.2,
+          "peakNorm": 0.002,
+          "zeroCrossingRateHz": 2981
+        },
+        {
+          "id": "p2_filler",
+          "label": "구문 확인 머뭇거림 ('어...')",
+          "phoneticTarget": "[ʌː]",
+          "startSec": 1.8,
+          "endSec": 2.248,
+          "durationSec": 0.448,
+          "rmsDb": -20.5,
+          "peakNorm": 0.307,
+          "zeroCrossingRateHz": 1023
+        },
+        {
+          "id": "p3_clause_pause",
+          "label": "2절 처소격 재구성 휴지 (0.32s)",
+          "phoneticTarget": "[0.32s 휴지]",
+          "startSec": 2.248,
+          "endSec": 2.568,
+          "durationSec": 0.32,
+          "rmsDb": -82.3,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2944
+        },
+        {
+          "id": "p4_clarification_query",
+          "label": "조음 정상·의미 확인 질문 ('파란 건 어디요?')",
+          "phoneticTarget": "[pʰa.ɾan gʌn ʌ.di.jo↗] (발음 명료, 2절 위치 망각)",
+          "startSec": 2.568,
+          "endSec": 3.83,
+          "durationSec": 1.262,
+          "rmsDb": -17.1,
+          "peakNorm": 0.625,
+          "zeroCrossingRateHz": 1218
+        },
+        {
+          "id": "p5_tail",
+          "label": "발화 후 잔향 (0.30s)",
+          "phoneticTarget": "[0.30s 잔향]",
+          "startSec": 3.83,
+          "endSec": 4.13,
+          "durationSec": 0.3,
+          "rmsDb": -82.1,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2900
+        }
+      ]
+    },
+    "KO-03": {
+      "file": "/mnt/d/Projects/Mac-20261110/apps/signal-replay-demo/synapbridge-design/speech-replay/case-ko-03-child.wav",
+      "relativePath": "speech-replay/case-ko-03-child.wav",
+      "voice": "ko-KR-SunHiNeural (Microsoft Edge Neural Voice · Child Prosody +28Hz · 16kHz PCM)",
+      "bottleneckClass": "03_lexical_retrieval",
+      "cumulativeStressScore": 36,
+      "transcriptDisplay": "... 저기 ... 어 ... 그거 위에요",
+      "phoneticRealization": "[0.55s] → [tɕʌ.giː] → [0.65s 어휘탐색] → [ʌː] → [0.48s] → [kɯ.gʌ wi.e.jo]",
+      "totalDurationSec": 3.978,
+      "byteLength": 127336,
+      "segments": [
+        {
+          "id": "p1_initial_pause",
+          "label": "초기 발화 준비 휴지 (0.55s)",
+          "phoneticTarget": "[0.55s 휴지 · 지시 의미 이해 완료]",
+          "startSec": 0,
+          "endSec": 0.55,
+          "durationSec": 0.55,
+          "rmsDb": -71.6,
+          "peakNorm": 0.002,
+          "zeroCrossingRateHz": 2858
+        },
+        {
+          "id": "p2_deictic_starter",
+          "label": "지시 대명사 탐색 시작 ('저기...')",
+          "phoneticTarget": "[tɕʌ.giː]",
+          "startSec": 0.55,
+          "endSec": 1.139,
+          "durationSec": 0.589,
+          "rmsDb": -18.3,
+          "peakNorm": 0.441,
+          "zeroCrossingRateHz": 2410
+        },
+        {
+          "id": "p3_lexical_search_gap1",
+          "label": "명사('선반') 어휘 인출 막힘 휴지 1 (0.65s)",
+          "phoneticTarget": "[0.65s 어휘 인출 탐색 · 세타/베타 지속]",
+          "startSec": 1.139,
+          "endSec": 1.789,
+          "durationSec": 0.65,
+          "rmsDb": -81.9,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2848
+        },
+        {
+          "id": "p4_search_filler",
+          "label": "단어 탐색 간투사 ('어...')",
+          "phoneticTarget": "[ʌː]",
+          "startSec": 1.789,
+          "endSec": 2.248,
+          "durationSec": 0.459,
+          "rmsDb": -20.7,
+          "peakNorm": 0.292,
+          "zeroCrossingRateHz": 1007
+        },
+        {
+          "id": "p5_lexical_search_gap2",
+          "label": "어휘 인출 막힘 휴지 2 (0.48s)",
+          "phoneticTarget": "[0.48s 어휘 탐색 휴지]",
+          "startSec": 2.248,
+          "endSec": 2.728,
+          "durationSec": 0.48,
+          "rmsDb": -82.2,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 3096
+        },
+        {
+          "id": "p6_deictic_circumlocution",
+          "label": "대명사 우회 대체 발화 ('그거 위에요')",
+          "phoneticTarget": "[kɯ.gʌ wi.e.jo] ('선반' 명사 인출 실패 → 대명사 대체)",
+          "startSec": 2.728,
+          "endSec": 3.678,
+          "durationSec": 0.95,
+          "rmsDb": -16.9,
+          "peakNorm": 0.644,
+          "zeroCrossingRateHz": 1009
+        },
+        {
+          "id": "p7_tail",
+          "label": "발화 후 잔향 (0.30s)",
+          "phoneticTarget": "[0.30s 잔향]",
+          "startSec": 3.678,
+          "endSec": 3.978,
+          "durationSec": 0.3,
+          "rmsDb": -82.1,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2900
+        }
+      ]
+    },
+    "KO-04": {
+      "file": "/mnt/d/Projects/Mac-20261110/apps/signal-replay-demo/synapbridge-design/speech-replay/case-ko-04-child.wav",
+      "relativePath": "speech-replay/case-ko-04-child.wav",
+      "voice": "ko-KR-SunHiNeural (Microsoft Edge Neural Voice · Child Prosody +28Hz · 16kHz PCM)",
+      "bottleneckClass": "04_phonological_motor",
+      "cumulativeStressScore": 31,
+      "transcriptDisplay": "노... 놀이터",
+      "phoneticRealization": "[0.45s] → [noː] (220ms 유음 ㄹ 진입 지연) → [0.28s] → [no.ɾi.tʰʌ]",
+      "totalDurationSec": 2.125,
+      "byteLength": 68056,
+      "segments": [
+        {
+          "id": "p1_fast_onset",
+          "label": "단일 어휘 즉각 반응 (0.45s · 이해·인출 부하 없음)",
+          "phoneticTarget": "[0.45s 준비 · 전두 세타 안정 +0.65z]",
+          "startSec": 0,
+          "endSec": 0.45,
+          "durationSec": 0.45,
+          "rmsDb": -70.7,
+          "peakNorm": 0.002,
+          "zeroCrossingRateHz": 3140
+        },
+        {
+          "id": "p2_liquid_omitted_false_start",
+          "label": "유음 받침 ㄹ 진입 전 개음절 멈칫거림 ('노...')",
+          "phoneticTarget": "[noː] (220ms · 설측 유음 ㄹ 연음 전 막힘)",
+          "startSec": 0.45,
+          "endSec": 0.671,
+          "durationSec": 0.221,
+          "rmsDb": -14.4,
+          "peakNorm": 0.518,
+          "zeroCrossingRateHz": 725
+        },
+        {
+          "id": "p3_tongue_flap_prep",
+          "label": "치조 탄음/설측음 조음 준비 휴지 (0.28s)",
+          "phoneticTarget": "[0.28s 혀끝 치조 접촉 준비 · 베타/알파 +2.15z]",
+          "startSec": 0.671,
+          "endSec": 0.951,
+          "durationSec": 0.28,
+          "rmsDb": -81.9,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2786
+        },
+        {
+          "id": "p4_repaired_target",
+          "label": "유음 연음 조음 성공 ('놀이터')",
+          "phoneticTarget": "[no.ɾi.tʰʌ] (조음 성공 후 잔류 EDA +1.05z 즉시 회복)",
+          "startSec": 0.951,
+          "endSec": 1.825,
+          "durationSec": 0.874,
+          "rmsDb": -17.1,
+          "peakNorm": 0.639,
+          "zeroCrossingRateHz": 935
+        },
+        {
+          "id": "p5_tail",
+          "label": "발화 후 잔향 (0.30s)",
+          "phoneticTarget": "[0.30s 잔향]",
+          "startSec": 1.825,
+          "endSec": 2.125,
+          "durationSec": 0.3,
+          "rmsDb": -82.1,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2900
+        }
+      ]
+    },
+    "KO-05": {
+      "file": "/mnt/d/Projects/Mac-20261110/apps/signal-replay-demo/synapbridge-design/speech-replay/case-ko-05-child.wav",
+      "relativePath": "speech-replay/case-ko-05-child.wav",
+      "voice": "ko-KR-SunHiNeural (Microsoft Edge Neural Voice · Child Prosody +28Hz · 16kHz PCM)",
+      "bottleneckClass": "05_dual_load_carryover",
+      "cumulativeStressScore": 78,
+      "transcriptDisplay": "... 어 ... 서, 선반 위요?",
+      "phoneticRealization": "[1.80s 침묵] → [ʌː] → [0.32s] → [sʌ] → [0.17s] → [sʌn.ban wi.jo↗]",
+      "totalDurationSec": 4.253,
+      "byteLength": 136136,
+      "segments": [
+        {
+          "id": "p1_cognitive_silence",
+          "label": "1.80s Pre-Utterance Cognitive Latency + Pre-phonatory Breath",
+          "phoneticTarget": "[1.80s 침묵 · Stage ③ 2절 위치어 구문 처리 부하]",
+          "startSec": 0,
+          "endSec": 1.8,
+          "durationSec": 1.8,
+          "rmsDb": -76.2,
+          "peakNorm": 0.002,
+          "zeroCrossingRateHz": 2981
+        },
+        {
+          "id": "p2_hesitation_filler",
+          "label": "Hesitation Filler ('어...')",
+          "phoneticTarget": "[ʌː]",
+          "startSec": 1.8,
+          "endSec": 2.248,
+          "durationSec": 0.448,
+          "rmsDb": -20.8,
+          "peakNorm": 0.297,
+          "zeroCrossingRateHz": 1023
+        },
+        {
+          "id": "p3_retrieval_pause",
+          "label": "Lexical Retrieval Micro-Pause (0.32s)",
+          "phoneticTarget": "[0.32s 어휘 인출 멈칫거림]",
+          "startSec": 2.248,
+          "endSec": 2.568,
+          "durationSec": 0.32,
+          "rmsDb": -82.3,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2944
+        },
+        {
+          "id": "p4_coda_omitted_false_start",
+          "label": "Open-Syllable False Start ('서,' · Coda ㄴ Delay)",
+          "phoneticTarget": "[sʌ] (어말 비음 받침 ㄴ 치조 폐쇄 전 모음 끊김)",
+          "startSec": 2.568,
+          "endSec": 2.843,
+          "durationSec": 0.275,
+          "rmsDb": -24,
+          "peakNorm": 0.416,
+          "zeroCrossingRateHz": 6119
+        },
+        {
+          "id": "p5_alveolar_closure_gap",
+          "label": "Alveolar Nasal Closure Tension Gap (0.17s)",
+          "phoneticTarget": "[0.17s 혀끝 치조 폐쇄 준비 구간]",
+          "startSec": 2.843,
+          "endSec": 3.013,
+          "durationSec": 0.17,
+          "rmsDb": -81.7,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2676
+        },
+        {
+          "id": "p6_repaired_target_utterance",
+          "label": "Repaired Target with Coda ㄴ & Locative ('선반 위요?')",
+          "phoneticTarget": "[sʌn.ban wi.jo↗] (받침 ㄴ 산출 및 확인 억양)",
+          "startSec": 3.013,
+          "endSec": 3.903,
+          "durationSec": 0.89,
+          "rmsDb": -16.8,
+          "peakNorm": 0.642,
+          "zeroCrossingRateHz": 2130
+        },
+        {
+          "id": "p7_post_utterance_tail",
+          "label": "Post-Utterance Acoustic Tail (0.35s)",
+          "phoneticTarget": "[0.35s 잔향 -> Stage ⑤ +5초 잔류 EDA 미회복 구간]",
+          "startSec": 3.903,
+          "endSec": 4.253,
+          "durationSec": 0.35,
+          "rmsDb": -81.8,
+          "peakNorm": 0,
+          "zeroCrossingRateHz": 2800
+        }
+      ]
+    }
+  }
+}

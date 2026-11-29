@@ -1,0 +1,5 @@
+[
+  {"id":"instruction","role":"교사","text":"파란 블록을 선반 위에 놓아 주세요."},
+  {"id":"question","role":"학습자","text":"선반 위요?"},
+  {"id":"answer","role":"교사","text":"네, 선반 위에 놓아요."}
+]

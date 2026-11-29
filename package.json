@@ -1,0 +1,30 @@
+{
+  "name": "synapbridge-life-signal-replay",
+  "version": "2.0.0",
+  "description": "SynapBridge Life: Hybrid On-Device & Cloud AI Wearable Biosignal and Speech-Bottleneck Platform for Neurodivergent Pediatric Support",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ekhslove0131-droid/synapbridge-life-signal-replay.git"
+  },
+  "homepage": "https://signal-replay-demo--synap-review-261126-a-mxr6xvvv.web.app/?ui=en",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:hosting": "node build.mjs --hosting",
+    "test:cohort": "node scripts/build-synthetic-cohort.mjs",
+    "test:eval": "node scripts/test-synthetic-evaluation.mjs",
+    "test:e2e": "node verify-monitor.mjs"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "2.1.10",
+    "firebase": "13.4.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "uplot": "1.6.32"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.58.2"
+  }
+}

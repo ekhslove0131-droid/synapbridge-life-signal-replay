@@ -1,0 +1,14 @@
+{
+  "mode": "device",
+  "build": "d82f8950db76b366f37227cd2600dd36a737231d1c432e5364c9e5ea8e9a9732",
+  "checks": [
+    "Offline English SDK response on the selected synthetic window"
+  ],
+  "errors": [],
+  "network": [],
+  "ok": true,
+  "chrome": "157.0.8103.80",
+  "online": false,
+  "source": "on_device",
+  "text": "The watch estimate and the recorded response share a time window. The shared timing does not identify a cause."
+}

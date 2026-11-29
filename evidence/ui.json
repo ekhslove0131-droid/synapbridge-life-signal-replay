@@ -1,0 +1,14 @@
+{
+  "mode": "ui",
+  "build": "6e22af1a2780eea62f6ce90171384d28568a3a989f6312aceb596ef4f4c30810",
+  "checks": [
+    "Unsupported local model retains evidence; no automatic transfer",
+    "KO/EN draft preserved; edits invalidate the card; original and revision survive reload; native Escape returns focus",
+    "Paired difference and null gap; interval-bound links; history search; 1536/768/390 px; long note wrapping"
+  ],
+  "errors": [],
+  "network": [],
+  "ok": true,
+  "chrome": "157.0.8103.80",
+  "referenceTitle": "SynapBridge · Interactive reference"
+}

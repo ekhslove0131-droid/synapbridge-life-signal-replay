@@ -1,0 +1,423 @@
+{
+  "generatedAt": "2026-11-29T02:52:00.372Z",
+  "ethicsNote": "100% synthetic multi-sensor cohort (75 episodes) & synthetic neural speech waveforms (10 cases). Zero real child PII.",
+  "verificationA_DailyBehavior75": {
+    "description": "5 Behavior Classes × 15 Episodes = 75 Multi-Sensor 60s Time-Series Episodes across Low/Med/High Cumulative Stress",
+    "classes": [
+      "pre_meltdown",
+      "sensory_seeking",
+      "stereotypy",
+      "goal_tantrum",
+      "calm_routine"
+    ],
+    "populationBaseModel": {
+      "totalEpisodes": 75,
+      "accuracyPct": 50.7,
+      "macroF1Pct": 48.8,
+      "preMeltdownFnCount": 9,
+      "preMeltdownFnRatePct": 60,
+      "quietPreMeltdownTotal": 9,
+      "quietMissedCount": 9,
+      "quietPreMeltdownFnRatePct": 100,
+      "sensoryStereoFalsePreMeltdownCount": 5,
+      "sensoryStereoFalseAlarmRatePct": 16.7,
+      "sensoryStereoMisclassifiedTotalCount": 13,
+      "sensoryStereoErrorRatePct": 43.3,
+      "perClass": {
+        "pre_meltdown": {
+          "support": 15,
+          "tp": 6,
+          "fp": 20,
+          "fn": 9,
+          "precision": 23.1,
+          "recall": 40,
+          "f1": 29.3
+        },
+        "sensory_seeking": {
+          "support": 15,
+          "tp": 10,
+          "fp": 2,
+          "fn": 5,
+          "precision": 83.3,
+          "recall": 66.7,
+          "f1": 74.1
+        },
+        "stereotypy": {
+          "support": 15,
+          "tp": 7,
+          "fp": 0,
+          "fn": 8,
+          "precision": 100,
+          "recall": 46.7,
+          "f1": 63.6
+        },
+        "goal_tantrum": {
+          "support": 15,
+          "tp": 0,
+          "fp": 6,
+          "fn": 15,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        "calm_routine": {
+          "support": 15,
+          "tp": 15,
+          "fp": 9,
+          "fn": 0,
+          "precision": 62.5,
+          "recall": 100,
+          "f1": 76.9
+        }
+      },
+      "confusionMatrix": {
+        "pre_meltdown": {
+          "pre_meltdown": 6,
+          "sensory_seeking": 0,
+          "stereotypy": 0,
+          "goal_tantrum": 0,
+          "calm_routine": 9
+        },
+        "sensory_seeking": {
+          "pre_meltdown": 5,
+          "sensory_seeking": 10,
+          "stereotypy": 0,
+          "goal_tantrum": 0,
+          "calm_routine": 0
+        },
+        "stereotypy": {
+          "pre_meltdown": 0,
+          "sensory_seeking": 2,
+          "stereotypy": 7,
+          "goal_tantrum": 6,
+          "calm_routine": 0
+        },
+        "goal_tantrum": {
+          "pre_meltdown": 15,
+          "sensory_seeking": 0,
+          "stereotypy": 0,
+          "goal_tantrum": 0,
+          "calm_routine": 0
+        },
+        "calm_routine": {
+          "pre_meltdown": 0,
+          "sensory_seeking": 0,
+          "stereotypy": 0,
+          "goal_tantrum": 0,
+          "calm_routine": 15
+        }
+      }
+    },
+    "cumulativeStressAdapterModel": {
+      "totalEpisodes": 75,
+      "accuracyPct": 96,
+      "macroF1Pct": 96,
+      "preMeltdownFnCount": 1,
+      "preMeltdownFnRatePct": 6.7,
+      "quietPreMeltdownTotal": 9,
+      "quietMissedCount": 1,
+      "quietPreMeltdownFnRatePct": 11.1,
+      "sensoryStereoFalsePreMeltdownCount": 1,
+      "sensoryStereoFalseAlarmRatePct": 3.3,
+      "sensoryStereoMisclassifiedTotalCount": 2,
+      "sensoryStereoErrorRatePct": 6.7,
+      "perClass": {
+        "pre_meltdown": {
+          "support": 15,
+          "tp": 14,
+          "fp": 1,
+          "fn": 1,
+          "precision": 93.3,
+          "recall": 93.3,
+          "f1": 93.3
+        },
+        "sensory_seeking": {
+          "support": 15,
+          "tp": 14,
+          "fp": 1,
+          "fn": 1,
+          "precision": 93.3,
+          "recall": 93.3,
+          "f1": 93.3
+        },
+        "stereotypy": {
+          "support": 15,
+          "tp": 14,
+          "fp": 0,
+          "fn": 1,
+          "precision": 100,
+          "recall": 93.3,
+          "f1": 96.6
+        },
+        "goal_tantrum": {
+          "support": 15,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "precision": 100,
+          "recall": 100,
+          "f1": 100
+        },
+        "calm_routine": {
+          "support": 15,
+          "tp": 15,
+          "fp": 1,
+          "fn": 0,
+          "precision": 93.8,
+          "recall": 100,
+          "f1": 96.8
+        }
+      },
+      "confusionMatrix": {
+        "pre_meltdown": {
+          "pre_meltdown": 14,
+          "sensory_seeking": 0,
+          "stereotypy": 0,
+          "goal_tantrum": 0,
+          "calm_routine": 1
+        },
+        "sensory_seeking": {
+          "pre_meltdown": 1,
+          "sensory_seeking": 14,
+          "stereotypy": 0,
+          "goal_tantrum": 0,
+          "calm_routine": 0
+        },
+        "stereotypy": {
+          "pre_meltdown": 0,
+          "sensory_seeking": 1,
+          "stereotypy": 14,
+          "goal_tantrum": 0,
+          "calm_routine": 0
+        },
+        "goal_tantrum": {
+          "pre_meltdown": 0,
+          "sensory_seeking": 0,
+          "stereotypy": 0,
+          "goal_tantrum": 15,
+          "calm_routine": 0
+        },
+        "calm_routine": {
+          "pre_meltdown": 0,
+          "sensory_seeking": 0,
+          "stereotypy": 0,
+          "goal_tantrum": 0,
+          "calm_routine": 15
+        }
+      }
+    },
+    "headlineImprovements": {
+      "macroF1DeltaPct": "+47.2%p (48.8% → 96%)",
+      "overallAccuracyDeltaPct": "+45.3%p (50.7% → 96%)",
+      "quietPreMeltdownFnReduction": "100% (9/9 missed) → 11.1% (1/9 missed)",
+      "overallPreMeltdownFnReduction": "60% (9/15 missed) → 6.7% (1/15 missed)",
+      "sensoryStereotypyFalsePreMeltdownReduction": "16.7% (5/30 false pre-meltdown alarms) → 3.3% (1/30)"
+    }
+  },
+  "verificationB_SpeechBiosignal10": {
+    "description": "10 EN/KO Synthetic Corpus Utterances (EN-01..05, KO-01..05) × 5 Learning Bottleneck Archetypes",
+    "archetypes": [
+      "01_overload_refusal",
+      "02_syntax_comprehension",
+      "03_lexical_retrieval",
+      "04_phonological_motor",
+      "05_dual_load_carryover"
+    ],
+    "uncalibratedHeuristicAccuracyPct": 40,
+    "calibrated5StageAccuracyPct": 100,
+    "totalCases": 10,
+    "correctCases": 10,
+    "cases": [
+      {
+        "caseId": "EN-01",
+        "language": "en",
+        "transcript": "... uh-uh, no...",
+        "wavFile": "speech-replay/case-en-01-child.wav",
+        "wavDurationSec": 2.465,
+        "wavSizeKB": 77.1,
+        "cumulativeStressScore": 84,
+        "postTurnCumulativeStressScore": 99,
+        "stage1PreEdaZ": 2.35,
+        "stage2AlphaErdZ": -0.55,
+        "stage3PeakThetaZ": 2.12,
+        "stage4PeakBetaAlphaZ": 2.52,
+        "stage5ResidualEdaZ": 2.6,
+        "groundTruthArchetype": "01_overload_refusal",
+        "uncalibratedPrediction": "01_overload_refusal",
+        "calibrated5StagePrediction": "01_overload_refusal",
+        "calibratedCorrect": true
+      },
+      {
+        "caseId": "EN-02",
+        "language": "en",
+        "transcript": "... um ... blue one where?",
+        "wavFile": "speech-replay/case-en-02-child.wav",
+        "wavDurationSec": 4.385,
+        "wavSizeKB": 137.1,
+        "cumulativeStressScore": 28,
+        "postTurnCumulativeStressScore": 25,
+        "stage1PreEdaZ": 0.48,
+        "stage2AlphaErdZ": -1.92,
+        "stage3PeakThetaZ": 2.25,
+        "stage4PeakBetaAlphaZ": 1.28,
+        "stage5ResidualEdaZ": 1.12,
+        "groundTruthArchetype": "02_syntax_comprehension",
+        "uncalibratedPrediction": "02_syntax_comprehension",
+        "calibrated5StagePrediction": "02_syntax_comprehension",
+        "calibratedCorrect": true
+      },
+      {
+        "caseId": "EN-03",
+        "language": "en",
+        "transcript": "... put it on ... uh ... that thing",
+        "wavFile": "speech-replay/case-en-03-child.wav",
+        "wavDurationSec": 3.97,
+        "wavSizeKB": 124.1,
+        "cumulativeStressScore": 33,
+        "postTurnCumulativeStressScore": 30,
+        "stage1PreEdaZ": 0.52,
+        "stage2AlphaErdZ": -1.86,
+        "stage3PeakThetaZ": 1.84,
+        "stage4PeakBetaAlphaZ": 1.82,
+        "stage5ResidualEdaZ": 1.18,
+        "groundTruthArchetype": "03_lexical_retrieval",
+        "uncalibratedPrediction": "02_syntax_comprehension",
+        "calibrated5StagePrediction": "03_lexical_retrieval",
+        "calibratedCorrect": true
+      },
+      {
+        "caseId": "EN-04",
+        "language": "en",
+        "transcript": "w-wabbit... rabbit",
+        "wavFile": "speech-replay/case-en-04-child.wav",
+        "wavDurationSec": 2.439,
+        "wavSizeKB": 76.3,
+        "cumulativeStressScore": 29,
+        "postTurnCumulativeStressScore": 26,
+        "stage1PreEdaZ": 0.5,
+        "stage2AlphaErdZ": -1.78,
+        "stage3PeakThetaZ": 0.88,
+        "stage4PeakBetaAlphaZ": 2.08,
+        "stage5ResidualEdaZ": 1.05,
+        "groundTruthArchetype": "04_phonological_motor",
+        "uncalibratedPrediction": "02_syntax_comprehension",
+        "calibrated5StagePrediction": "04_phonological_motor",
+        "calibratedCorrect": true
+      },
+      {
+        "caseId": "EN-05",
+        "language": "en",
+        "transcript": "... um ... on the sh-shef?",
+        "wavFile": "speech-replay/case-en-05-child.wav",
+        "wavDurationSec": 4.338,
+        "wavSizeKB": 135.6,
+        "cumulativeStressScore": 78,
+        "postTurnCumulativeStressScore": 93,
+        "stage1PreEdaZ": 0.6,
+        "stage2AlphaErdZ": -1.95,
+        "stage3PeakThetaZ": 2.1,
+        "stage4PeakBetaAlphaZ": 2.32,
+        "stage5ResidualEdaZ": 2.4,
+        "groundTruthArchetype": "05_dual_load_carryover",
+        "uncalibratedPrediction": "01_overload_refusal",
+        "calibrated5StagePrediction": "05_dual_load_carryover",
+        "calibratedCorrect": true
+      },
+      {
+        "caseId": "KO-01",
+        "language": "ko",
+        "transcript": "... 으응, 안 해...",
+        "wavFile": "speech-replay/case-ko-01-child.wav",
+        "wavDurationSec": 2.634,
+        "wavSizeKB": 82.4,
+        "cumulativeStressScore": 84,
+        "postTurnCumulativeStressScore": 99,
+        "stage1PreEdaZ": 2.35,
+        "stage2AlphaErdZ": -0.55,
+        "stage3PeakThetaZ": 2.12,
+        "stage4PeakBetaAlphaZ": 2.52,
+        "stage5ResidualEdaZ": 2.6,
+        "groundTruthArchetype": "01_overload_refusal",
+        "uncalibratedPrediction": "01_overload_refusal",
+        "calibrated5StagePrediction": "01_overload_refusal",
+        "calibratedCorrect": true
+      },
+      {
+        "caseId": "KO-02",
+        "language": "ko",
+        "transcript": "... 어 ... 파란 건 어디요?",
+        "wavFile": "speech-replay/case-ko-02-child.wav",
+        "wavDurationSec": 4.13,
+        "wavSizeKB": 129.1,
+        "cumulativeStressScore": 28,
+        "postTurnCumulativeStressScore": 25,
+        "stage1PreEdaZ": 0.48,
+        "stage2AlphaErdZ": -1.92,
+        "stage3PeakThetaZ": 2.25,
+        "stage4PeakBetaAlphaZ": 1.28,
+        "stage5ResidualEdaZ": 1.12,
+        "groundTruthArchetype": "02_syntax_comprehension",
+        "uncalibratedPrediction": "02_syntax_comprehension",
+        "calibrated5StagePrediction": "02_syntax_comprehension",
+        "calibratedCorrect": true
+      },
+      {
+        "caseId": "KO-03",
+        "language": "ko",
+        "transcript": "... 저기 ... 어 ... 그거 위에요",
+        "wavFile": "speech-replay/case-ko-03-child.wav",
+        "wavDurationSec": 3.978,
+        "wavSizeKB": 124.4,
+        "cumulativeStressScore": 33,
+        "postTurnCumulativeStressScore": 30,
+        "stage1PreEdaZ": 0.52,
+        "stage2AlphaErdZ": -1.86,
+        "stage3PeakThetaZ": 1.84,
+        "stage4PeakBetaAlphaZ": 1.82,
+        "stage5ResidualEdaZ": 1.18,
+        "groundTruthArchetype": "03_lexical_retrieval",
+        "uncalibratedPrediction": "02_syntax_comprehension",
+        "calibrated5StagePrediction": "03_lexical_retrieval",
+        "calibratedCorrect": true
+      },
+      {
+        "caseId": "KO-04",
+        "language": "ko",
+        "transcript": "노... 놀이터",
+        "wavFile": "speech-replay/case-ko-04-child.wav",
+        "wavDurationSec": 2.125,
+        "wavSizeKB": 66.5,
+        "cumulativeStressScore": 29,
+        "postTurnCumulativeStressScore": 26,
+        "stage1PreEdaZ": 0.5,
+        "stage2AlphaErdZ": -1.78,
+        "stage3PeakThetaZ": 0.88,
+        "stage4PeakBetaAlphaZ": 2.08,
+        "stage5ResidualEdaZ": 1.05,
+        "groundTruthArchetype": "04_phonological_motor",
+        "uncalibratedPrediction": "02_syntax_comprehension",
+        "calibrated5StagePrediction": "04_phonological_motor",
+        "calibratedCorrect": true
+      },
+      {
+        "caseId": "KO-05",
+        "language": "ko",
+        "transcript": "... 어 ... 서, 선반 위요?",
+        "wavFile": "speech-replay/case-ko-05-child.wav",
+        "wavDurationSec": 4.253,
+        "wavSizeKB": 132.9,
+        "cumulativeStressScore": 78,
+        "postTurnCumulativeStressScore": 93,
+        "stage1PreEdaZ": 0.6,
+        "stage2AlphaErdZ": -1.95,
+        "stage3PeakThetaZ": 2.1,
+        "stage4PeakBetaAlphaZ": 2.28,
+        "stage5ResidualEdaZ": 2.4,
+        "groundTruthArchetype": "05_dual_load_carryover",
+        "uncalibratedPrediction": "01_overload_refusal",
+        "calibrated5StagePrediction": "05_dual_load_carryover",
+        "calibratedCorrect": true
+      }
+    ]
+  }
+}

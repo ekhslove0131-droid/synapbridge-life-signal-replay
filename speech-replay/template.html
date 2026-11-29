@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src data:; connect-src 'none'">
+<title>SynapBridge · Plan the next lesson</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f7;color:#14323c;font:16px/1.6 "Segoe UI","Malgun Gothic",sans-serif;word-break:keep-all}
+main{width:min(1080px,100%);margin:auto;padding:24px clamp(16px,4vw,48px) 40px}header,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #cbdad9;padding-bottom:12px}header strong{font-size:22px;letter-spacing:-1px}header span,.muted,small{color:#4d6670}
+h1{margin:24px 0 4px;font-size:clamp(29px,4vw,44px);line-height:1.2;letter-spacing:-.06em}h2{font-size:21px;margin:0}h3{font-size:15px;margin:12px 0 3px}p{margin:5px 0 12px}
+.panel{background:white;border:1px solid #cadbdc;border-radius:15px;padding:clamp(16px,2.8vw,26px);margin-top:14px}.time{font:600 15px Consolas,monospace;font-variant-numeric:tabular-nums}
+.dark{background:#122f3c;color:#f5fafb;border-color:#122f3c}.dark p,.dark small{color:#bcd2d6}canvas{width:100%;height:120px;display:block}
+.labels{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;margin:15px 0 3px;column-gap:6px}.lanes{height:120px;display:flex;flex-direction:column;justify-content:space-around;color:#c7e4e2;font-size:13px}.axis{grid-column:2;display:flex;justify-content:space-between;color:#c4d7dc;font:12px Consolas,monospace;margin-top:4px}
+.transport{display:flex;align-items:center;gap:12px;margin-top:16px}.transport input{flex:1;min-width:64px;accent-color:#67dfcb}
+button{font:inherit;font-size:14px;font-weight:650;min-height:44px;padding:8px 14px;border-radius:9px;color:#17404b;background:white;border:1px solid #bed1d4;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #eb9b1f;outline-offset:2px}
+.primary{color:white;background:#155d73;border-color:#155d73}.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}.list{display:grid;gap:5px;margin-top:12px}.utterance{text-align:left;display:grid;grid-template-columns:76px 1fr;column-gap:8px;width:100%;border-color:transparent}
+.utterance[aria-pressed=true]{background:#e0f1ee;border-color:#9bbfb7}.utterance small{font-weight:400;grid-column:2}.utterance time{font:13px Consolas,monospace}.utterance small,.utterance time{align-self:center}
+.quote{font-size:clamp(20px,2.5vw,27px);font-weight:700;letter-spacing:-.04em;margin:5px 0 8px}.fact{border-left:3px solid #579483;padding:2px 10px;margin:14px 0}.actions{justify-content:flex-start}
+@media(max-width:660px){.cols{grid-template-columns:1fr;gap:0}.labels{grid-template-columns:52px minmax(0,1fr)}.axis{font-size:10px}.utterance{grid-template-columns:72px 1fr}.time{font-size:13px}}
+
+select, textarea{font:inherit;color:#14323c;border:1px solid #bed1d4;background:white;border-radius:8px;padding:9px}
+textarea{display:block;width:100%;resize:vertical;margin:6px 0 12px}
+.controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.controls button[aria-pressed=true]{background:#173d49;color:white}
+button:disabled{opacity:.55}.plan{border-top:3px solid #15705e}.plan label{display:block;margin:12px 0 5px;font-weight:650}.plan select{max-width:100%}.plan h3{margin-top:16px}.plan-note{white-space:pre-wrap;overflow-wrap:anywhere}
+.record{background:#eff5f3;border-radius:9px;padding:12px 15px;margin:12px 0}.record p:last-child{margin-bottom:0}
+a{color:#0a5a72}body{word-break:normal}html[lang=ko] body{word-break:keep-all}
+</style></head><body><main>
+<header><strong>SynapBridge</strong><div class="controls" role="group" aria-label="Interface language"><button id="en" lang="en">English</button><button id="ko" lang="ko">한국어</button></div></header>
+<h1 data-ko="다음 수업 준비">Plan the next lesson</h1>
+<p class="muted" data-ko="학습자의 되묻기를 듣고 워치 기록을 함께 본 뒤, 다음 수업에서 확인할 질문을 하나 고르세요.">Listen to the learner’s question, check the watch readings, and choose one thing to test next time.</p>
+<div class="row"><strong id="source"></strong><a id="other"></a></div>
+<section class="panel dark"><div class="row"><h2 data-ko="수업 장면 다시 듣기">Classroom replay</h2><output class="time" id="clock"></output></div>
+<div class="labels"><div class="lanes"><span data-ko="음성 파형">Speech</span><span data-ko="워치 추정">Watch</span></div>
+<canvas id="wave" aria-label="Audio waveform and time-aligned watch estimates" data-aria-ko="음성 파형과 같은 시간축의 워치 추정"></canvas>
+<div class="axis"><span>11:05:50</span><span>11:05:55</span><span>11:06:00</span><span>11:06:05</span><span>11:06:10</span></div></div>
+<div class="transport"><button id="play"></button><input aria-label="Playback position" data-aria-ko="재생 위치" type="range" id="seek" min="0" max="20" step=".01" value="10"></div>
+<small data-ko="워치는 5초마다 표본을 하나씩 제공합니다. 눈금은 수업이 진행된 곳의 시각(KST)입니다.">One watch estimate every five seconds. Times are local to the recorded lesson (KST).</small></section>
+<div class="cols"><section class="panel"><h2 data-ko="대화 순서">Conversation</h2><p class="muted" data-ko="합성 음성 제작에 쓴 대본과 역할입니다.">These are the scripted lines and speaker roles used to make the synthetic audio.</p><div class="list" id="list"></div>
+<div class="fact" id="pause"></div></section>
+<section class="panel"><div class="row"><h2 data-ko="선택한 발화">Selected turn</h2><small id="interval"></small></div>
+<div class="quote" id="quote"></div><p id="points"></p><div class="actions"><button class="primary" id="clip" data-ko="이 발화 듣기">Play this turn</button><button id="mark" aria-pressed="false"></button></div>
+<p class="muted" id="markstate" role="status"></p></section></div>
+<section class="panel plan"><div class="row"><h2 data-ko="다음 수업에서 무엇을 확인할까요?">What will you check next time?</h2><button id="jump" data-ko="11:06 학습자 발화 듣기">Hear the learner at 11:06</button></div>
+<div class="record"><strong id="learnerLine"></strong><p id="watchContext"></p>
+<small data-ko="워치 추정은 당시의 맥락을 제공합니다. 발음이나 지시 이해 여부는 발화와 과제 수행을 통해 따로 확인해야 합니다.">The watch gives context for the turn. Listen to the speech and observe the task to investigate pronunciation or understanding.</small></div>
+<label for="focus" data-ko="확인할 질문">Question for the next lesson</label><select id="focus"></select>
+<h3 data-ko="다음에 시도할 활동">Try next time</h3><p id="activity"></p>
+<h3 data-ko="비교할 관찰">What to record</h3><p id="outcome"></p>
+<label for="teacherNote" data-ko="교사 메모 (선택)">Teacher note (optional)</label><textarea id="teacherNote" rows="2" maxlength="400" placeholder="Use fictional details only." data-placeholder-ko="가상 예시만 입력하세요."></textarea>
+<button id="save" class="primary" data-ko="수업 계획 저장">Save lesson plan</button><p id="saved" class="plan-note" role="status"></p></section>
+<p class="muted"><small data-ko="합성 음성과 워치 자료입니다. 이 예시에는 실시간 전사나 자동 발음 평가가 연결되어 있지 않습니다.">Synthetic audio and watch data. The example includes a script; live transcription and pronunciation scoring are unavailable.</small></p>
+<audio id="audio" preload="auto" src="data:audio/wav;base64,__WAV__"></audio>
+</main><script>
+__LANGUAGE__
+const scene = __SCENE__;
+__REVIEW__
+</script></body></html>

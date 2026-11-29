@@ -1,0 +1,114 @@
+{
+  "build": "a46cc3a74cbc0cfb66a7f96a2dd4d1adb99d1885ae0ca3149bbfb05f1610f10c",
+  "viewports": [
+    {
+      "width": 1536,
+      "height": 1024,
+      "client": 1536,
+      "sideBySide": true,
+      "thirdRowBottom": 1047,
+      "revealBottom": 727
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "client": 1440,
+      "sideBySide": true,
+      "thirdRowBottom": 1092,
+      "revealBottom": 749
+    },
+    {
+      "width": 1180,
+      "height": 800,
+      "client": 1180,
+      "sideBySide": true,
+      "thirdRowBottom": 1203,
+      "revealBottom": 844
+    },
+    {
+      "width": 1179,
+      "height": 800,
+      "client": 1179,
+      "sideBySide": true,
+      "thirdRowBottom": 1288,
+      "revealBottom": 928
+    },
+    {
+      "width": 901,
+      "height": 800,
+      "client": 901,
+      "sideBySide": false,
+      "thirdRowBottom": 1596,
+      "revealBottom": 1777
+    },
+    {
+      "width": 900,
+      "height": 800,
+      "client": 900,
+      "sideBySide": false,
+      "thirdRowBottom": 1511,
+      "revealBottom": 1678
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "client": 768,
+      "sideBySide": false,
+      "thirdRowBottom": 1637,
+      "revealBottom": 1804
+    },
+    {
+      "width": 691,
+      "height": 800,
+      "client": 691,
+      "sideBySide": false,
+      "thirdRowBottom": 1685,
+      "revealBottom": 1866
+    },
+    {
+      "width": 690,
+      "height": 800,
+      "client": 690,
+      "sideBySide": false,
+      "thirdRowBottom": 1314,
+      "revealBottom": 1541
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "client": 390,
+      "sideBySide": false,
+      "thirdRowBottom": 1578,
+      "revealBottom": 1863
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "client": 375,
+      "sideBySide": false,
+      "thirdRowBottom": 1578,
+      "revealBottom": 1863
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "client": 320,
+      "sideBySide": false,
+      "thirdRowBottom": 1624,
+      "revealBottom": 1923
+    }
+  ],
+  "checks": [
+    "Paper links, results, calculation windows and all 102 derived variables across three device families",
+    "Verified responsive breakpoints, 3 simultaneous traces, cursor controls, review threshold crossing, data gaps and shared coverage",
+    "Three devices open first. Freeze the signal review before revealing two synthetic outcomes. Switching view starts a new draft. Missing data holds the joint review.",
+    "Six bug regressions: frozen history and reload, one-sided status, 25/30/55 s follow-up intervals, named heart-rate references, historical vs current revision, identical Muse plot preserves percent and freeze",
+    "Channel details, later observation reveal/reset, three-source inventory, EN/KO switch, keyboard and dialog focus restoration",
+    "Lesson planner, observation evidence, personalization, history and return to monitor all navigable offline",
+    "390 x 844 touch emulation: device switch, rewind, reveal and channel dialog open/close"
+  ],
+  "errors": [],
+  "requests": [],
+  "chrome": "158.0.8127.37",
+  "ok": true
+}

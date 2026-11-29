@@ -1,0 +1,28 @@
+# Node & Build Dependencies
+node_modules/
+out/
+hosting/dist/
+
+# Firebase & Local Environment Secrets
+.firebase/
+.local/
+.env
+.env.*
+*.pem
+*.key
+*service-account*.json
+*credentials*.json
+firebase-debug.log*
+
+# Large Media & Temporary Video Render Outputs (>50MB)
+demo-video/
+*.mp4
+*.mov
+*.mkv
+*.avi
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

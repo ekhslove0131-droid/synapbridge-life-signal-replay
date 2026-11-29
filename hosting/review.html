@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>SynapBridge Life · Frozen window review</title><link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;font:17px/1.5 "Segoe UI",sans-serif;background:#15191a;color:#f4f0e7}
+body{max-width:52rem;margin:auto;padding:clamp(1rem,4vw,3rem)}a{color:#9ce6cd}h1,h2{line-height:1.1;margin-bottom:.6rem}
+h1{font-size:clamp(1.75rem,5vw,3rem)}section{border-top:1px solid #5d6561;padding:1rem 0}
+button{font:600 1rem "Segoe UI",sans-serif;color:#11261e;background:#a2eed4;border:0;border-radius:.35rem;padding:.7rem 1rem;margin:.4rem .3rem .4rem 0}
+button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #ffbf57;outline-offset:3px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;border-left:2px solid #8aded0;padding:.6rem 1rem;background:#232a29;font: .94rem/1.55 Consolas,monospace}
+output{display:block;white-space:pre-line}p{margin:.65rem 0}li{margin:.5rem 0}
+</style><script type="module" src="./review.js"></script></head><body>
+<a href="/">← Return to monitor</a><h1>SynapBridge Life · Frozen window review</h1><p id="status" role="status"></p>
+<main hidden><section><h2>Offline input quality</h2><p>Prepare Nano while online, then switch this tab offline to request a quality note.</p>
+<button id="prepare">Prepare Nano</button><button id="nano" disabled>Explain quality offline</button><output id="local-result" aria-live="polite"></output></section>
+<section><h2>Cloud paper comparison</h2><p>Review the synthetic summary and source notes before sending.</p>
+<pre id="summary"></pre><ul id="papers"></ul>
+<div id="v2-hybrid-context" style="margin:.75rem 0;padding:.75rem 1rem;background:#1d2825;border-left:3px solid #ffbf57;font-size:.92rem"></div>
+<button id="send" disabled>Verify App Check</button><output id="cloud-result" aria-live="polite"></output></section></main>
+</body></html>
