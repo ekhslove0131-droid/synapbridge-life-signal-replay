@@ -344,7 +344,7 @@ try {
   assert.match(await page.locator(".report-exec-status-pill").innerText(), /오프라인 기본 템플릿 · 기기 로컬 저장됨/);
   await shot("step4-clear-report-1440");
 
-  // (b) Verify all 4 Domain-Specific Report Tabs render in KO without English sentence mixing
+  // (b) Verify all 4 Domain-Specific Report Tabs render in KO without English sentence mixing and meet domain clinical criteria
   for (const [domId, tabName] of [
     ["behavioral_coach", "1. 행동발달 코칭 센터용"],
     ["slp_teacher", "2. 언어치료 · 학습 교사용"],
@@ -355,14 +355,33 @@ try {
     assert.equal(await page.locator(".clear-report-hub").getAttribute("data-active-domain"), domId);
     const panelTextKo = await page.locator(`[data-domain-panel="${domId}"]`).innerText();
     assert.ok(!/Pre-prompt baseline|Applying Stair|Under <6h fragmented|Combining E01/.test(panelTextKo), `KO domain tab ${domId} must not mix English report sentences`);
+    if (domId === "behavioral_coach") {
+      assert.match(panelTextKo, /\+3\.1\s*z\/min/, "Behavioral coach tab must cite morning snapshot rate-of-change (+3.1 z/min)");
+      assert.match(panelTextKo, /T_i\s*=\s*\+\d\.\d{2}\s*z[\s\S]*w_i\s*=\s*\d\.\d{2}x/, "Behavioral coach tab must cite calibrated adapter parameters T_i and w_i");
+    } else if (domId === "slp_teacher") {
+      assert.match(panelTextKo, /\[Box\(상자\)\]|\[Shelf\(선반\)\]/, "SLP teacher tab must cite case-specific visual cards");
+      assert.match(panelTextKo, /\/lf\//, "SLP teacher tab must cite target phoneme /lf/ for EN-05");
+      assert.match(panelTextKo, /5초/, "SLP teacher tab must specify 5-second post-turn recovery wait");
+    } else if (domId === "parent_home") {
+      assert.ok(
+        !/\b(?:Theta\s*ERS|Alpha\s*ERD|RMSSD|Beta\/Alpha)\b|세타|알파파|베타\/알파/i.test(panelTextKo),
+        "Parent home tab must never expose neurophysiological jargon (Theta ERS, Alpha ERD, RMSSD, Beta/Alpha)",
+      );
+    } else if (domId === "clinical_researcher") {
+      assert.match(panelTextKo, /E01[\s\S]*E05/, "Clinical researcher tab must cite E01/E05 counter-example");
+      assert.match(panelTextKo, /Candidate Phenotype-D/, "Clinical researcher tab must cite Candidate Phenotype-D hypothesis");
+    }
   }
 
-  // Test Contextual Gemini Consultation in KO mode
+  // Test Contextual Gemini Consultation in KO mode (3-part actionable coaching structure)
   await page.getByTestId("gemini-consult-submit").click();
   await page.locator(".gemini-consult-result").waitFor();
   const consultKoText = await page.locator(".consult-answer-text").innerText();
   assert.ok(/[가-힣]/.test(consultKoText), "Gemini consultation in KO mode must respond in Korean");
   assert.ok(!/Based on Cumulative Stress|Pre-prompt baseline/.test(consultKoText), "Gemini consultation in KO mode must not mix English sentences");
+  assert.match(consultKoText, /78→93\/100/, "Consultation must cite active case biometric/stress metrics");
+  assert.match(consultKoText, /\[Box\(상자\)\]|\[Shelf\(선반\)\]/, "Consultation must include visual card protocol & script");
+  assert.match(consultKoText, /지적하지 마세요|마세요/, "Consultation must include counter-productive pitfall to avoid");
 
   await page.locator(".candidate-phenotype-box").waitFor();
   const jsonTextKo = await page.locator(".json-vector-preview").innerText();
@@ -370,6 +389,13 @@ try {
   assert.ok(jsonTextKo.includes('"product": "SynapBridge Life"'), "Sanitized vector must include SynapBridge Life product field");
   assert.ok(jsonTextKo.includes('"freeTextStrippedOnDevice": true'), "Sanitized vector must mark freeTextStrippedOnDevice");
   assert.ok(jsonTextKo.includes('"step1DailyMonitor"'), "Sanitized vector must include step1DailyMonitor context");
+  assert.ok(jsonTextKo.includes('"verifiedClinicalFacts"'), "Sanitized vector must include verifiedClinicalFacts block");
+  assert.ok(jsonTextKo.includes('"morningSlice"'), "verifiedClinicalFacts must include morningSlice");
+  assert.ok(jsonTextKo.includes('"refusalAndAttentionCheck"'), "verifiedClinicalFacts must include refusalAndAttentionCheck");
+  assert.ok(jsonTextKo.includes('"isolatedBottleneck"'), "verifiedClinicalFacts must include isolatedBottleneck");
+  assert.ok(jsonTextKo.includes('"prescribedStair"'), "verifiedClinicalFacts must include prescribedStair");
+  assert.ok(jsonTextKo.includes('"verdict": "REFUSAL_RULED_OUT"'), "EN-05 verifiedClinicalFacts must rule out pre-prompt refusal");
+  assert.ok(jsonTextKo.includes('"stage1Digest"'), "Sanitized vector must include stage1Digest pipeline link");
   assert.match(jsonTextKo, /prefer_on_device/i, "Sanitized vector must report PREFER_ON_DEVICE");
   assert.match(jsonTextKo, /only_in_cloud/i, "Sanitized vector must report ONLY_IN_CLOUD");
   assert.ok(jsonTextKo.includes("coaching_snapshots"), "Sanitized vector must report Firestore coaching_snapshots collection");

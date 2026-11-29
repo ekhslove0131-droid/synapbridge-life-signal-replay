@@ -122,28 +122,53 @@ try {
       assert.equal(await page.locator('.hybrid-exec-bar').getAttribute('data-appcheck-status'),'connected');
       await page.evaluate(()=>window.scrollTo(0,0));
       await page.screenshot({path:'../evidence/step4-live-cloud-educator-ko-1440.png'});
-      for (const tabName of ['1. 행동발달 코칭 센터용','2. 언어치료 · 학습 교사용','3. 가정 · 부모 연계용','4. 발달·AI 연구단용']) {
+      const koDomains={};
+      for (const [domId,tabName] of [
+        ['behavioral_coach','1. 행동발달 코칭 센터용'],
+        ['slp_teacher','2. 언어치료 · 학습 교사용'],
+        ['parent_home','3. 가정 · 부모 연계용'],
+        ['clinical_researcher','4. 발달·AI 연구단용'],
+      ]) {
         await btn(tabName).click();
+        koDomains[domId]=(await page.locator(`[data-domain-panel="${domId}"]`).innerText()).trim();
       }
+      assert.ok(!/\b(?:Theta\s*ERS|Alpha\s*ERD|RMSSD|Beta\/Alpha)\b|세타|알파파|베타\/알파/i.test(koDomains.parent_home),'Live Cloud KO parent_home tab must not contain neurophysiological jargon');
       await page.locator('.candidate-phenotype-box').waitFor();
       const vecText=await page.locator('.json-vector-preview').innerText();
       assert.match(vecText,/in_cloud · gemini-3\.5-flash-lite/);
       assert.match(vecText,/"freeTextStrippedOnDevice": true/);
       assert.match(vecText,/"step1DailyMonitor"/);
+      assert.match(vecText,/"verifiedClinicalFacts"/);
+      assert.match(vecText,/"stage1Digest"/);
       assert.match(vecText,/prefer_on_device/i);
       assert.match(vecText,/only_in_cloud/i);
       assert.match(vecText,/coaching_snapshots/);
       assert.match(vecText,/population_threshold_z/);
       assert.ok(!vecText.includes('parentNote'));
+      await btn('2. 언어치료 · 학습 교사용').click();
       await page.getByTestId('gemini-consult-submit').click();
       await page.locator('.gemini-consult-result').waitFor({timeout:60000});
       assert.equal(await page.locator('.gemini-consult-result').getAttribute('data-consult-source'),'in_cloud');
-      assert.match(await page.locator('.consult-answer-text').innerText(),/[가-힣]+/);
+      const koConsultText=(await page.locator('.consult-answer-text').innerText()).trim();
+      assert.match(koConsultText,/[가-힣]+/);
+      await btn('4. 발달·AI 연구단용').click();
       await page.screenshot({path:'../evidence/step4-live-cloud-researcher-ko-1440.png'});
       await btn('EN').click();
       const enBody=await page.evaluate(()=>document.body.innerText.replace(/한국어/g,''));
       assert.equal(enBody.match(/[가-힣]+/g),null);
       assert.ok(!/Judge Default|Primary Judge|심사 기본값|#BuildHybridAI/i.test(enBody));
+      const enConsultText=(await page.locator('.consult-answer-text').innerText()).trim();
+      const enDomains={};
+      for (const [domId,tabName] of [
+        ['behavioral_coach','1. Behavioral Coaching Center'],
+        ['slp_teacher','2. SLP & Classroom Teacher'],
+        ['parent_home','3. Home & Parent Guide'],
+        ['clinical_researcher','4. Clinical & AI Research'],
+      ]) {
+        await btn(tabName).click();
+        enDomains[domId]=(await page.locator(`[data-domain-panel="${domId}"]`).innerText()).trim();
+      }
+      assert.ok(!/\b(?:Theta\s*ERS|Alpha\s*ERD|RMSSD|Beta\/Alpha)\b/i.test(enDomains.parent_home),'Live Cloud EN parent_home tab must not contain neurophysiological jargon');
       await page.screenshot({path:'../evidence/step4-live-cloud-researcher-en-1440.png'});
       // Verify KO-03 Stage 3 interval peak (+1.84z) & case switch consultation reset on live cloud
       await page.locator('.case-switcher-select').selectOption('KO-03');
@@ -151,6 +176,7 @@ try {
       assert.match(await page.locator('.json-vector-preview').innerText(),/"stage3SilenceThetaZ": 1\.84/);
       proof.step4LiveCloudVerified=true;
       proof.step4ConsultationSource='in_cloud';
+      proof.liveCloudSamples={ko:{domains:koDomains,consultation:koConsultText},en:{domains:enDomains,consultation:enConsultText}};
     } else {
       await btn('Prepare Nano').click();proof.ready=await status('local-result','ready');
       const peer=await chrome.context.newPage(); await peer.goto(origin+'/connectivity.txt');await page.bringToFront();

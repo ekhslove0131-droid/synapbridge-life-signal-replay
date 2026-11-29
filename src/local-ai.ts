@@ -476,6 +476,452 @@ export interface SanitizedContextPacket {
     };
     recommendedStair: string;
   };
+  verifiedClinicalFacts: VerifiedClinicalFacts;
+  stage1Digest: string;
+  stage1ValidatorStatus: string;
+}
+
+/**
+ * Compact (~350-450 token) pre-verified causal fact block for Stage 1 (Gemini Nano `PREFER_ON_DEVICE`)
+ * and Stage 2 (`ONLY_IN_CLOUD`). Pre-computes float comparisons (`prePromptZ vs T_eda`) so small
+ * on-device models never misread `<` vs `>=` as pre-prompt refusal, and keeps all JSON values
+ * 100% ASCII/English so `.json-vector-preview` never leaks Hangul in EN mode.
+ */
+export interface VerifiedClinicalFacts {
+  caseId: CaseTrackId;
+  languageTrack: "EN" | "KO";
+  archetype: string;
+  morningSlice: {
+    sliceTimeKst: string;
+    standardModelMiss: string;
+    personalizedAdapterCapture: string;
+    watchEdaSlopeRate: string;
+    h10RmssdContextRule: string;
+    modifiers: {
+      parentLabel: string;
+      sleep: string;
+      fatigue: string;
+      noise: string;
+    };
+  };
+  refusalAndAttentionCheck: {
+    stage1PrePromptEdaZ: number;
+    calibratedEdaThresholdZ: number;
+    comparisonFact: string;
+    verdict: "REFUSAL_RULED_OUT" | "PRE_OVERLOAD_DETECTED";
+    stage2AlphaErdZ: number;
+    auditoryAttentionFact: string;
+  };
+  isolatedBottleneck: {
+    stage3SyntaxWorkingMemoryThetaZ: number;
+    stage3Verdict: string;
+    stage4TargetPhonemeAndLexicalSpec: string;
+    stage4ArticulationBetaAlphaZ: number;
+    stage4LocalEdaPeakZ: number;
+    stage5PostUtteranceResidualEdaZ: number;
+    cumulativeStressPreToPost: string;
+  };
+  prescribedStair: {
+    stairId: string;
+    levelTag: string;
+    coreStrategy: string;
+    nextLessonTeacherScript: string;
+    recoveryWaitRule: string;
+    counterProductiveToAvoid: string;
+  };
+}
+
+export interface CaseTargetSpec {
+  cardsEn: string;
+  cardsKo: string;
+  phonemeEn: string;
+  phonemeKo: string;
+  targetEn: string;
+  targetKo: string;
+  scriptEn: string;
+  scriptKo: string;
+  avoidEn: string;
+  avoidKo: string;
+  localEdaPeakZ: number;
+}
+
+export const CASE_TARGET_SPECS: Record<CaseTrackId, CaseTargetSpec> = {
+  "EN-01": {
+    cardsEn: "[Break Card] & [Quiet Beanbag Corner] visual co-regulation card",
+    cardsKo: "[Break Card(휴식 카드)] 및 [조용한 빈백 코너] 시각 공동조절 카드",
+    phonemeEn: "defensive exhalation sigh ('... uh-uh, no...') under pre-prompt allostatic saturation",
+    phonemeKo: "시작 전 감각·자율신경 포화로 인한 한숨 섞인 방어 발성('... uh-uh, no...')",
+    targetEn:
+      "Pre-prompt autonomic overload block prior to syntactic decoding of 2-clause command ('Put the red block in the box, then place the blue block on the shelf'); defensive withdrawal ('... uh-uh, no...')",
+    targetKo:
+      "2절 공간 지시문('Put the red block in the box, then place the blue block on the shelf') 해독 진입 전 이미 시작 전 자율신경 과부하로 감각 차단 및 방어 발성('... uh-uh, no...') 발생",
+    scriptEn:
+      '"Tap the [Break Card] silently and say: \'No blocks right now. Let\'s squeeze the beanbag for 3 minutes until your hands feel cool.\'"',
+    scriptKo:
+      '"언어 지시를 즉시 멈추고 [Break Card(휴식 카드)]를 조용히 가리키며 말씀하세요: \'지금 블록 안 해도 괜찮아. 손이 편안해질 때까지 3분 동안 빈백 쿠션을 꼭 안고 쉬자.\'"',
+    avoidEn:
+      "Do NOT repeat the 2-step block instruction or ask 'Why did you say no?' while pre-prompt Watch EDA (+2.35 z) exceeds calibrated threshold, as verbal prompting during autonomic saturation triggers an immediate meltdown.",
+    avoidKo:
+      "시작 전 손목 EDA(+2.35 z)가 이미 보정 임계선을 넘은 상태에서 2단계 블록 지시를 반복하거나 '왜 안 한다고 해?'라고 다그치지 마세요. 감각 포화 상태에서의 언어 재촉은 즉시 멜트다운 폭발로 이어집니다.",
+    localEdaPeakZ: 2.48,
+  },
+  "EN-02": {
+    cardsEn: "[Red Block -> Box] & [Blue Block -> Shelf] 2-step visual sequence cards",
+    cardsKo: "[Red Block → Box] 및 [Blue Block → Shelf] 2단계 시각 순서 카드",
+    phonemeEn: "intact phonology on clarification query ('blue one where?', low Beta/Alpha +1.28z)",
+    phonemeKo: "위치 확인 되묻기('blue one where?')의 음운·조음 산출은 완전히 명료함(베타/알파 +1.28z 안정)",
+    targetEn:
+      "2-clause spatial working-memory bottleneck during 1.8s silence (Stage 3 Frontal Theta +2.25z) on 2nd clause locative ('place the blue block on the shelf') after executing 1st clause ('red block in box')",
+    targetKo:
+      "1절('red block in box') 수행 후 1.8초 침묵 구간에서 2절 공간 처소격('place the blue block on the shelf') 작업기억 병목(Stage ③ 전두 세타 +2.25z 단독 급등) 및 되묻기('blue one where?')",
+    scriptEn:
+      '"Place the [Red Block -> Box] card first: \'Step 1: Put the red block in the box.\' Wait 5 seconds for Watch EDA recovery, then flip the [Blue Block -> Shelf] card: \'Step 2: Put the blue block on the shelf.\'"',
+    scriptKo:
+      '"[Red Block → Box] 첫 번째 시각 카드를 먼저 놓으며 말씀하세요: \'1단계, 빨간 블록을 상자에 넣자.\' 완수 후 5초간 손목 EDA가 임계선 아래로 유지되는 것을 확인한 뒤 [Blue Block → Shelf] 두 번째 카드를 뒤집으며 \'2단계, 파란 블록을 선반 위에 놓자\'라고 제시하세요."',
+    avoidEn:
+      "Do NOT deliver both spatial clauses in a single breath without visual anchors or reprimand the child's 1.8s silence ('blue one where?') as inattention.",
+    avoidKo:
+      "시각 순서 카드 없이 두 개의 공간 지시절을 한 숨에 연속으로 불러주거나 아이의 1.8초 침묵과 되묻기('blue one where?')를 딴청으로 오해해 처음부터 긴 문장을 다시 반복하지 마세요.",
+    localEdaPeakZ: 1.24,
+  },
+  "EN-03": {
+    cardsEn: "[Shelf] photo-word cue card paired with onset phonemic cue /sh/",
+    cardsKo: "[Shelf(선반)] 실물 사진·글자 단서 카드 및 첫소리 음소 단서(/ʃ/)",
+    phonemeEn: "target spatial noun 'shelf' blocked in lexical retrieval (two pauses 0.65s, 0.48s) -> deictic replacement 'that thing'",
+    phonemeKo: "목표 공간 명사 'shelf' 어휘 인출 막힘(0.65초·0.48초 2회 탐색 휴지) → 지시대명사('that thing') 우회 대체",
+    targetEn:
+      "Lexical retrieval block on spatial noun 'shelf' after prompt verb-preposition initiation ('put it on...', 0.55s) with two search pauses (0.65s, 0.48s; Stage 3 Theta +1.84z) and deictic substitution ('that thing')",
+    targetKo:
+      "동사·전치사 구문 틀('put it on...', 0.55초) 개시 후 목표 명사 'shelf' 어휘 인출 막힘으로 2회 탐색 휴지(0.65초, 0.48초; Stage ③ 세타 +1.84z) 및 지시대명사('that thing') 우회 산출",
+    scriptEn:
+      '"When the child pauses after \'put it on...\', tap the [Shelf] photo-word card immediately and cue the first sound: \'Sh... shelf! Put the blue block on the shelf.\' Pause 5 seconds before the next turn."',
+    scriptKo:
+      '"아이가 \'put it on...\' 뒤에서 멈칫할 때 추궁하지 말고 즉시 [Shelf(선반)] 사진·글자 카드를 함께 짚으며 첫소리 단서를 주세요: \'Sh... shelf! 파란 블록을 선반(shelf) 위에 놓자.\' 발화 후 5초간 회복을 기다립니다."',
+    avoidEn:
+      "Do NOT hide the picture card or ask 'What is that thing called? Use the real word!' during a 0.65s lexical retrieval block, which spikes autonomic frustration without aiding word access.",
+    avoidKo:
+      "어휘 인출이 막혀 0.65초 이상 멈칫하는 아이에게 사진 단서를 가린 채 '그게 뭐야? that thing 말고 정확한 단어로 말해 봐!'라고 다그치지 마세요.",
+    localEdaPeakZ: 1.32,
+  },
+  "EN-04": {
+    cardsEn: "[Rabbit] & [Run] single-word onset /r/ mirror-tactile cards",
+    cardsKo: "[Rabbit] 및 [Run] 어두 유음 /r/ 거울·촉각 단일 어휘 카드",
+    phonemeEn: "onset alveolar approximant /r/ -> labial-velar glide substitution [w] ('w-wabbit') before self-repair ('rabbit', Beta/Alpha +2.18z)",
+    phonemeKo: "어두 치조 접근음 /r/ 조음 시 입술 활음화 대치('w-wabbit') 후 혀끝 말림 자가 교정('rabbit', 베타/알파 +2.18z 단독 상승)",
+    targetEn:
+      "Phonological-motor articulation block on onset liquid /r/ -> [w] glide substitution ('w-wabbit' -> 'rabbit', Stage 4 Beta/Alpha +2.18z) with fast 0.45s lexical comprehension (Stage 3 Theta +0.82z)",
+    targetKo:
+      "단일 어휘 즉각 인출(0.45초, Stage ③ 세타 +0.82z 안정) 상태에서 어두 유음 /r/ 입술 활음화 대치('w-wabbit') 후 자가 교정('rabbit', Stage ④ 베타/알파 +2.18z 국소 급등)",
+    scriptEn:
+      '"Hold the [Rabbit] card beside a small mirror in 1-word play and say: \'You knew rabbit right away! Let\'s keep our lips wide and curl just the tongue tip up: rrr-rabbit.\' Rest 5 seconds between tries."',
+    scriptKo:
+      '"문장 부담이 없는 단일 어휘 놀이에서 거울 옆에 [Rabbit] 그림 카드를 들고 말씀하세요: \'맞아, 토끼(rabbit) 바로 알았네! 입술은 편하게 두고 혀끝만 살짝 위로 들어 볼까? rrr-rabbit!\' 시도 후 5초간 쉬어가세요."',
+    avoidEn:
+      "Do NOT interrupt multi-word sentence conversation to force repeated onset /r/ correction ('Say rabbit, not wabbit!'), which induces speech-motor tension and avoidance.",
+    avoidKo:
+      "문장 대화 도중에 말을 끊고 'wabbit이 아니라 rabbit이라고 다시 똑바로 해 봐!'라고 어두 /r/ 발음을 반복 강요하지 마세요. 조음 운동 긴장과 발화 회피를 유발합니다.",
+    localEdaPeakZ: 1.28,
+  },
+  "EN-05": {
+    cardsEn: "[Box] & [Shelf] 1-clause visual sequence cards + isolated 1-word coda /lf/ card",
+    cardsKo: "[Box(상자)] 및 [Shelf(선반)] 1절 분절 시각 카드 + 단일 어휘 어말 /lf/ 조음 카드",
+    phonemeEn: "word-final lateral-fricative consonant cluster /lf/ -> [f] reduction in 'shelf' ('... um ... on the sh-shef?', Stage 4 Beta/Alpha +1.96z, local EDA +1.55z)",
+    phonemeKo: "어말 자음군 /lf/ 단순화('shelf' /ʃɛlf/ → '... um ... on the sh-shef?' [ʃɛf], 설측음 /l/ 탈락, Stage ④ 베타/알파 +1.96z 및 국소 EDA +1.55z)",
+    targetEn:
+      "Dual syntax-phonology cumulative load: 2-clause spatial command working memory ([Box] -> [Shelf], Stage 3 Frontal Theta +2.10z) compounded by word-final consonant cluster reduction (/lf/ -> [f] in 'shelf' -> 'on the sh-shef?', Stage 4 Beta/Alpha +1.96z, local EDA +1.55z)",
+    targetKo:
+      "복합구문+어말 자음군 이중 부하: 2절 공간 지시([Box] → [Shelf]) 작업기억 병목(Stage ③ 전두 세타 +2.10z)과 목표 어휘 'shelf' 어말 자음군 /lf/ 단순화('on the sh-shef?', Stage ④ 베타/알파 +1.96z, 국소 EDA +1.55z) 중첩",
+    scriptEn:
+      '"Present the [Box] card alone first: \'Put the red block in the box.\' Wait 5 seconds until Watch EDA drops below calibrated T, then show the [Shelf] card: \'Place the blue block on the shelf.\' Practice final /lf/ (\'sh-elf\') only in separate 1-word card play."',
+    scriptKo:
+      '"먼저 [Box(상자)] 시각 카드 한 장만 제시하며 \'Put the red block in the box\'를 완수하게 한 뒤, 5초간 손목 EDA가 보정 임계선 아래로 내려갈 때까지 기다리세요. 이어서 [Shelf(선반)] 카드를 보며 \'Place the blue block on the shelf\'를 진행하고, 어말 자음군 /lf/(\'sh-elf\') 발음은 별도의 1단어 카드 놀이로 완전히 분리하세요."',
+    avoidEn:
+      "Do NOT correct word-final /lf/ pronunciation ('Say shelf, not shef!') while the child is holding a 2-clause spatial command in working memory, as dual syntax-motor correction drives Cumulative Stress from 78 to 93/100.",
+    avoidKo:
+      "아이가 2절 공간 지시를 작업기억에 유지하며 수행하는 도중에 어말 자음군 /lf/ 발음('shef가 아니라 shelf라고 해야지!')을 동시에 지적하지 마세요. 구문+조음 이중 압박은 누적 스트레스를 78에서 93/100 고위험 구간으로 급등시킵니다.",
+    localEdaPeakZ: 1.55,
+  },
+  "KO-01": {
+    cardsEn: "[Break Card (Hyu-sik Card)] & [Quiet Cushion Corner] co-regulation card",
+    cardsKo: "[휴식 카드] 및 [조용한 쿠션 코너] 시각 공동조절 카드",
+    phonemeEn: "overload sigh + defensive withdrawal vocalization ('... eu-eung, an hae [no, won't do it]...') under pre-prompt saturation",
+    phonemeKo: "시작 전 감각·자율신경 포화로 인한 과부하 한숨 및 방어 발성('... 으응, 안 해...')",
+    targetEn:
+      "Pre-prompt allostatic overload block prior to decoding Korean 2-clause spatial command ('red block in box -> blue block on shelf'); defensive withdrawal sigh ('... eu-eung, an hae...')",
+    targetKo:
+      "한국어 2절 공간 지시('빨간 블록을 상자에 넣고, 파란 블록을 선반 위에 놓아 주세요') 해독 진입 전 이미 시작 전 자율신경 과부하로 감각 차단 및 방어 탄식('... 으응, 안 해...') 발생",
+    scriptEn:
+      '"Place the [Break Card] on the table without verbal demands and say softly: \'No block cleanup right now. Let\'s breathe quietly for 3 minutes until your hands feel comfortable.\'"',
+    scriptKo:
+      '"언어 과제를 즉시 보류하고 책상 위에 [휴식 카드]를 놓으며 부드럽게 말씀하세요: \'지금 블록 정리 안 해도 괜찮아. 손이 편안해질 때까지 3분 동안 선생님이랑 조용히 숨 고르며 쉬자.\'"',
+    avoidEn:
+      "Do NOT repeat the 2-clause cleanup instruction or scold the defensive sigh ('eu-eung, an hae') when pre-prompt Watch EDA (+2.35 z) already exceeds calibrated threshold at Cumulative Stress 84/100.",
+    avoidKo:
+      "누적 스트레스 84/100 및 시작 전 기저 EDA(+2.35 z)가 이미 보정 임계선을 초과한 상태에서 2절 지시를 반복하거나 '왜 안 한다고 떼써?'라고 훈육하지 마세요. 즉시 멜트다운으로 전이됩니다.",
+    localEdaPeakZ: 2.48,
+  },
+  "KO-02": {
+    cardsEn: "[Red Block -> Sang-ja (Box)] & [Blue Block -> Seon-ban (Shelf)] 2-step sequence cards",
+    cardsKo: "[빨간 블록 → 상자] 및 [파란 블록 → 선반] 2단계 시각 순서 카드",
+    phonemeEn: "clear Korean articulation on clarification query ('pa-ran geon eo-di-yo? [blue one where?]', low Beta/Alpha +1.28z)",
+    phonemeKo: "위치 확인 질문('파란 건 어디요?')의 조음은 또렷하고 운동 부하 전혀 없음(베타/알파 +1.28z 안정)",
+    targetEn:
+      "Korean 2-clause spatial working-memory bottleneck during 1.8s silence (Stage 3 Frontal Theta +2.25z) on 2nd clause locative ('blue block on shelf / seon-ban') after completing 1st clause ('red block in box / sang-ja')",
+    targetKo:
+      "1절('빨간 블록 상자') 완수 후 1.8초 침묵 구간에서 2절 처소격 위치어('파란 블록을 선반 위에') 작업기억 병목(Stage ③ 전두 세타 +2.25z 단독 급등) 및 확인 질문('파란 건 어디요?')",
+    scriptEn:
+      '"Show the [Red Block -> Sang-ja (Box)] card first: \'Step 1: Put the red block in the box (빨간 블록을 상자에 넣으세요).\' Wait 5 seconds for Watch EDA recovery, then flip the [Blue Block -> Seon-ban (Shelf)] card: \'Step 2: Put the blue block on the shelf (파란 블록을 선반 위에 놓으세요).\'"',
+    scriptKo:
+      '"[빨간 블록 → 상자] 첫 번째 시각 카드를 먼저 제시하며 말씀하세요: \'1단계, 빨간 블록을 상자에 넣으세요.\' 수행 후 5초간 손목 EDA가 임계선 아래로 안정되는 것을 확인한 뒤 [파란 블록 → 선반] 두 번째 카드를 보여주며 \'2단계, 파란 블록을 선반 위에 놓으세요\'라고 안내하세요."',
+    avoidEn:
+      "Do NOT deliver both Korean spatial clauses verbally without visual sequence cards or reprimand the child's clarification question ('pa-ran geon eo-di-yo?').",
+    avoidKo:
+      "시각 순서 카드 없이 2절 공간 지시문을 구두로만 길게 불러주거나, 아이가 2절 위치어를 잊어 '파란 건 어디요?'라고 되물을 때 집중하지 않았다며 다그치지 마세요.",
+    localEdaPeakZ: 1.24,
+  },
+  "KO-03": {
+    cardsEn: "[Seon-ban (Shelf)] photo-word card paired with first-syllable phonemic cue 'seon-'",
+    cardsKo: "[선반] 실물 사진·글자 카드 및 첫 음절 음소 단서('선-')",
+    phonemeEn: "target noun 'seon-ban' ('shelf') blocked in lexical retrieval (two pauses 0.65s, 0.48s) -> deictic pronoun replacement 'geu-geo wi-e-yo [on that thing]'",
+    phonemeKo: "목표 공간 명사 '선반' 어휘 인출 막힘(0.65초·0.48초 2회 탐색 휴지) → 지시대명사('그거 위에요') 우회 산출",
+    targetEn:
+      "Korean lexical retrieval block on spatial target noun 'seon-ban' ('shelf') after 0.55s pointing initiation, with two search pauses (0.65s, 0.48s; Stage 3 Theta +1.84z) and deictic replacement ('geu-geo wi-e-yo')",
+    targetKo:
+      "2단계 공간 의도 이해 후 0.55초 만에 선반 방향을 가리켰으나 목표 명사 '선반' 어휘 인출이 막혀 2회 탐색 휴지(0.65초, 0.48초; Stage ③ 세타 +1.84z) 후 대명사('그거 위에요')로 우회 산출",
+    scriptEn:
+      '"As soon as the child points and pauses (0.65s), tap the [Seon-ban (Shelf)] picture-word card and give the first-syllable cue: \'Seon... seon-ban! Let\'s place the blue block on the shelf.\' Wait 5 seconds after completion."',
+    scriptKo:
+      '"아이가 선반 방향을 가리키며 0.65초 이상 멈칫할 때 즉시 [선반] 실물 사진·글자 카드를 함께 짚으며 첫 음절 단서를 주세요: \'선... 선반! 맞아, 파란 블록을 선반 위에 놓자.\' 발화 후 5초간 회복을 기다립니다."',
+    avoidEn:
+      "Do NOT reject the child's deictic phrase ('geu-geo wi-e-yo') by demanding 'Don't say that thing, say the exact noun!' while withholding the visual cue card.",
+    avoidKo:
+      "아이가 단어가 즉시 떠오르지 않아 '그거 위에요'라고 대명사로 말했을 때 [선반] 시각 카드를 보여주지 않은 채 '그거라고 하지 말고 정확한 이름으로 다시 말해 봐!'라고 추궁하지 마세요.",
+    localEdaPeakZ: 1.32,
+  },
+  "KO-04": {
+    cardsEn: "[No-ri-teo (Playground)] & [Ro-bot] single-word alveolar flap/liquid /l/ cards",
+    cardsKo: "[놀이터] 및 [로봇] 초성·연음 유음 'ㄹ' 혀끝 탄음 단일 어휘 카드",
+    phonemeEn: "220ms open-syllable hesitation ('no...') before alveolar liquid/flap /l/ liaison in 'no-ri-teo' ([no.ɾi.tʰʌ], Stage 4 Beta/Alpha +2.15z)",
+    phonemeKo: "유음 'ㄹ' 연음('놀-이-터' [no.ɾi.tʰʌ]) 혀끝 탄음 조음 직전 220ms 개음절 머뭇거림('노... 놀이터', Stage ④ 베타/알파 +2.15z 단독 상승)",
+    targetEn:
+      "Korean phonological-motor block on alveolar liquid/flap /l/ liaison in 'no-ri-teo' ('playground', 220ms hesitation 'no... no-ri-teo', Stage 4 Beta/Alpha +2.15z) with intact lexical access (0.45s latency, Stage 3 Theta +0.82z)",
+    targetKo:
+      "단일 어휘 즉각 인출(0.45초, Stage ③ 세타 +0.82z 안정) 상태에서 유음 'ㄹ' 연음('놀-이-터' [no.ɾi.tʰʌ]) 혀끝 탄음 조음 직전 220ms 개음절 머뭇거림('노... 놀이터', Stage ④ 베타/알파 +2.15z 단독 상승)",
+    scriptEn:
+      '"In low-demand 1-word card play, hold the [No-ri-teo (Playground)] card and cue a light tongue-tip tap: \'You found playground right away! Now tap your tongue tip lightly behind your top teeth: no-ri-teo!\' Pause 5 seconds between turns."',
+    scriptKo:
+      '"문장 부담이 없는 단일 어휘 카드 놀이에서 [놀이터] 그림 카드를 보여주며 유음 \'ㄹ\' 혀끝 탄음 단서를 주세요: \'맞아, 놀이터 바로 생각났네! 이제 혀끝을 윗잇몸에 가볍게 톡 치면서 천천히 이어 볼까? 놀-이-터!\' 시도 후 5초간 휴식하세요."',
+    avoidEn:
+      "Do NOT interrupt multi-clause conversation to drill intervocalic liquid /l/ ('no... no-ri-teo') when Stage 4 Beta/Alpha motor load is elevated (+2.15 z).",
+    avoidKo:
+      "문장 단위 활동 중에 아이가 '노... 놀이터'처럼 유음 'ㄹ' 연음 앞에서 0.22초 멈칫할 때 말을 끊고 반복 발음을 강요하지 마세요. 조음 운동 피로(베타/알파 +2.15 z)만 가중됩니다.",
+    localEdaPeakZ: 1.28,
+  },
+  "KO-05": {
+    cardsEn: "[Sang-ja (Box)] & [Seon-ban (Shelf)] 1-clause visual cards + isolated final nasal coda /n/ (batchim N) card",
+    cardsKo: "[상자] 및 [선반] 1절 분절 시각 카드 + 단일 어휘 종성 '받침 ㄴ'('선-반') 조음 카드",
+    phonemeEn: "open-syllable false start ('seo,') delaying alveolar nasal coda /n/ (batchim N) closure in 'seon-ban wi-yo?' (Stage 4 Beta/Alpha +1.96z, local EDA +1.55z)",
+    phonemeKo: "어말 비음 종성 '받침 ㄴ'('선-반') 치조 폐쇄 전 개음절 첫 음절 머뭇거림('서, 선반 위요?', Stage ④ 베타/알파 +1.96z 및 국소 EDA +1.55z)",
+    targetEn:
+      "Korean dual syntax-phonology cumulative load: 2-clause spatial command working memory ([Sang-ja / Box] -> [Seon-ban / Shelf], Stage 3 Frontal Theta +2.10z) compounded by alveolar nasal coda /n/ (batchim N) closure hesitation ('seo, seon-ban wi-yo?', Stage 4 Beta/Alpha +1.96z, local EDA +1.55z)",
+    targetKo:
+      "한국어 복합구문+종성 받침 이중 부하: 2절 공간 지시([상자] → [선반]) 작업기억 병목(Stage ③ 전두 세타 +2.10z)과 어말 비음 종성 '받침 ㄴ'('선-반') 치조 폐쇄 머뭇거림('서, 선반 위요?', Stage ④ 베타/알파 +1.96z, 국소 EDA +1.55z) 중첩",
+    scriptEn:
+      '"Present the [Sang-ja (Box)] card alone first: \'Put the red block in the box (빨간 블록을 상자에 넣으세요).\' Wait 5 seconds until Watch EDA drops below calibrated T, then show the [Seon-ban (Shelf)] card: \'Place the blue block on the shelf.\' Practice final nasal coda /n/ (\'seon-ban\') only in separate 1-word rhythm play."',
+    scriptKo:
+      '"먼저 [상자] 시각 카드 한 장만 보여주며 \'빨간 블록을 상자에 넣으세요\'를 완수하게 한 뒤, 5초간 손목 EDA가 보정 임계선 아래로 내려갈 때까지 기다리세요. 그다음 [선반] 카드를 제시하며 \'파란 블록을 선반 위에 놓으세요\'를 진행하고, 종성 \'받침 ㄴ\'(\'선-반\') 치조 비음 폐쇄 연습은 별도의 1단어 리듬 놀이로 완전히 분리하세요."',
+    avoidEn:
+      "Do NOT demand immediate correction of final nasal coda /n/ ('seo, seon-ban wi-yo?') while the child is executing a 2-clause spatial command, which compounds Frontal Theta (+2.10 z) and Beta/Alpha (+1.96 z) into high residual stress (93/100).",
+    avoidKo:
+      "아이가 2절 공간 지시를 기억해 수행하는 도중에 어말 비음 종성 '받침 ㄴ' 머뭇거림('서, 선반 위요?')을 즉시 교정하려 하지 마세요. 구문 작업기억(세타 +2.10 z)과 조음 긴장(베타/알파 +1.96 z)이 겹치면 누적 스트레스가 93/100 고위험으로 치솟습니다.",
+    localEdaPeakZ: 1.55,
+  },
+};
+
+export function buildVerifiedClinicalFacts(hybrid: HybridCalibrationState): VerifiedClinicalFacts {
+  const profile = CASE_PROFILE_STORE[hybrid.activeCaseId] ?? CASE_PROFILE_STORE["EN-05"];
+  const cs = profile.cumulativeStress;
+  const carry = buildCarryOverSummary(hybrid, "en");
+  const st5 = extractFiveStageTrajectory(profile.afternoonStream.series, carry.edaThreshold);
+  const activeStair =
+    DEVELOPMENTAL_STAIRCASE.find((s) => s.id === hybrid.selectedStairId) ?? DEVELOPMENTAL_STAIRCASE[1];
+  const spec = CASE_TARGET_SPECS[hybrid.activeCaseId] ?? CASE_TARGET_SPECS["EN-05"];
+  const baseZ = profile.personalizedAdapter.beforeVsAfterSummary.populationCompositeZ;
+  const adapterZ = profile.personalizedAdapter.beforeVsAfterSummary.calibratedCompositeZ;
+  const deltaPrePrompt = Number((carry.edaThreshold - st5.stage1PrePromptEdaZ).toFixed(2));
+  const verdict = st5.refusalRuledOut ? "REFUSAL_RULED_OUT" : "PRE_OVERLOAD_DETECTED";
+
+  return {
+    caseId: hybrid.activeCaseId,
+    languageTrack: hybrid.activeCaseId.startsWith("EN") ? "EN" : "KO",
+    archetype: profile.metadata.bottleneckArchetype,
+    morningSlice: {
+      sliceTimeKst: "11:05:40-11:06:00 KST (cursor 11:05:55 KST)",
+      standardModelMiss: `Population cutoff missed quiet pre-overload (baseZ=+${baseZ.toFixed(2)}z < +2.00z -> FALSE_NEGATIVE)`,
+      personalizedAdapterCapture: `Parent-calibrated adapter captured 30s early (adapterZ=+${adapterZ.toFixed(2)}z >= T_eda=+${carry.edaThreshold.toFixed(2)}z, w_eda=${carry.edaWeight.toFixed(2)}x)`,
+      watchEdaSlopeRate: "+3.70z (+3.1z/min steep palmar surge) with -0.42z stillness (vs sensory seeking +2.35z motion / +0.48z EDA)",
+      h10RmssdContextRule: `60s Polar H10 RMSSD (-7.50z) held as CONTEXT_ONLY (w=${carry.rmssdWeight.toFixed(2)}x, solo alarm excluded per E01/E05 counter-example)`,
+      modifiers: {
+        parentLabel: hybrid.parentLabel,
+        sleep: hybrid.modifiers.sleep === "under_6h" ? "under_6h_fragmented (-0.15z threshold shift)" : "normal_8h_rested",
+        fatigue: hybrid.modifiers.fatigue,
+        noise: hybrid.modifiers.noise,
+      },
+    },
+    refusalAndAttentionCheck: {
+      stage1PrePromptEdaZ: st5.stage1PrePromptEdaZ,
+      calibratedEdaThresholdZ: carry.edaThreshold,
+      comparisonFact: st5.refusalRuledOut
+        ? `prePromptZ(+${st5.stage1PrePromptEdaZ.toFixed(2)}z) < T_eda(+${carry.edaThreshold.toFixed(2)}z) by ${deltaPrePrompt.toFixed(2)}z -> CALM_BASELINE_REFUSAL_RULED_OUT`
+        : `prePromptZ(+${st5.stage1PrePromptEdaZ.toFixed(2)}z) >= T_eda(+${carry.edaThreshold.toFixed(2)}z) by ${Math.abs(deltaPrePrompt).toFixed(2)}z -> PRE_PROMPT_AUTONOMIC_OVERLOAD_DETECTED`,
+      verdict,
+      stage2AlphaErdZ: st5.stage2AlphaErdZ,
+      auditoryAttentionFact: `Stage 2 Alpha ERD ${st5.stage2AlphaErdZ.toFixed(2)}z confirms auditory prompt reception (not ignoring teacher)`,
+    },
+    isolatedBottleneck: {
+      stage3SyntaxWorkingMemoryThetaZ: st5.stage3SilenceThetaZ,
+      stage3Verdict:
+        st5.stage3SilenceThetaZ >= carry.thetaThreshold
+          ? `Stage 3 Frontal Theta +${st5.stage3SilenceThetaZ.toFixed(2)}z >= T_theta(+${carry.thetaThreshold.toFixed(2)}z) -> 2-CLAUSE_WORKING_MEMORY_BOTTLENECK`
+          : `Stage 3 Frontal Theta +${st5.stage3SilenceThetaZ.toFixed(2)}z < T_theta(+${carry.thetaThreshold.toFixed(2)}z) -> SYNTAX_DECODING_INTACT`,
+      stage4TargetPhonemeAndLexicalSpec: `${spec.cardsEn}; ${spec.phonemeEn}`,
+      stage4ArticulationBetaAlphaZ: st5.stage4UtteranceBetaAlphaZ,
+      stage4LocalEdaPeakZ: spec.localEdaPeakZ,
+      stage5PostUtteranceResidualEdaZ: st5.stage5ResidualEdaZ,
+      cumulativeStressPreToPost: `${cs.score0to100} -> ${cs.postTurnScore0to100} / 100 (${cs.tier.toUpperCase()}, B0 integral ${cs.netAccumulatedZMin} z*min, deltaT_cum ${cs.deltaThresholdCumZ.toFixed(2)}z)`,
+    },
+    prescribedStair: {
+      stairId: activeStair.id,
+      levelTag: activeStair.levelTag[0],
+      coreStrategy: `${activeStair.title[0]} (${spec.cardsEn})`,
+      nextLessonTeacherScript: spec.scriptEn.replace(/[가-힣]+/g, "").replace(/\(\s*\)/g, "").trim(),
+      recoveryWaitRule: `Wait 5 seconds after each turn until Watch EDA drops below T_eda=+${carry.edaThreshold.toFixed(2)}z before presenting the next card`,
+      counterProductiveToAvoid: spec.avoidEn,
+    },
+  };
+}
+
+export function buildDeterministicStage1Digest(facts: VerifiedClinicalFacts): string {
+  return [
+    `Stage 1 On-Device Fact Check (Case ${facts.caseId}, Verdict=${facts.refusalAndAttentionCheck.verdict}): ${facts.refusalAndAttentionCheck.comparisonFact}, and ${facts.refusalAndAttentionCheck.auditoryAttentionFact}.`,
+    `Isolated Bottleneck & Prescription: ${facts.isolatedBottleneck.stage3Verdict} with Stage 4 Beta/Alpha +${facts.isolatedBottleneck.stage4ArticulationBetaAlphaZ.toFixed(2)}z (local EDA +${facts.isolatedBottleneck.stage4LocalEdaPeakZ.toFixed(2)}z, Stage 5 residual EDA +${facts.isolatedBottleneck.stage5PostUtteranceResidualEdaZ.toFixed(2)}z, CumStress ${facts.isolatedBottleneck.cumulativeStressPreToPost}); apply ${facts.prescribedStair.levelTag} (${facts.prescribedStair.coreStrategy}) and ${facts.prescribedStair.recoveryWaitRule}.`,
+  ].join(" ");
+}
+
+export interface Stage1ValidationResult {
+  valid: boolean;
+  reason: string;
+  sanitizedText: string;
+}
+
+/**
+ * Validates Gemini Nano Stage 1 output against `VerifiedClinicalFacts`.
+ * Immediately rejects and falls back to the deterministic fact sheet if Nano
+ * reverses the pre-prompt float comparison (`REFUSAL_RULED_OUT` vs `PRE_OVERLOAD_DETECTED`),
+ * flips numeric z-score signs, or mixes EN/KO languages.
+ */
+export function validateStage1NanoDigest(
+  rawNanoText: string,
+  facts: VerifiedClinicalFacts,
+): Stage1ValidationResult {
+  const trimmed = (rawNanoText ?? "").trim().replace(/\s+/g, " ");
+  if (trimmed.length < 30) {
+    return { valid: false, reason: "OUTPUT_TOO_SHORT", sanitizedText: "" };
+  }
+  if (/[가-힣]/.test(trimmed)) {
+    return { valid: false, reason: "LANGUAGE_MIXING_HANGUL_IN_EN_DIGEST", sanitizedText: "" };
+  }
+  const lower = trimmed.toLowerCase();
+  if (facts.refusalAndAttentionCheck.verdict === "REFUSAL_RULED_OUT") {
+    if (
+      /\b(?:pre[-_ ]?overload[_\s]+detected|willful\s+refusal\s+detected|already\s+above\s+threshold|exceeded\s+threshold\s+before\s+prompt|is\s+willful\s+defiance)\b/i.test(
+        lower,
+      )
+    ) {
+      return {
+        valid: false,
+        reason: "FLOAT_HALLUCINATION_FALSE_PRE_OVERLOAD",
+        sanitizedText: "",
+      };
+    }
+  } else {
+    if (
+      /\b(?:refusal[_\s]+ruled[_\s]+out|below\s+(?:the\s+)?(?:calibrated\s+)?threshold|calm\s+pre[- ]?prompt\s+baseline)\b/i.test(
+        lower,
+      )
+    ) {
+      return {
+        valid: false,
+        reason: "FLOAT_HALLUCINATION_MISSED_PRE_OVERLOAD",
+        sanitizedText: "",
+      };
+    }
+  }
+  const s1Str = facts.refusalAndAttentionCheck.stage1PrePromptEdaZ.toFixed(2);
+  const s3Str = facts.isolatedBottleneck.stage3SyntaxWorkingMemoryThetaZ.toFixed(2);
+  const s4Str = facts.isolatedBottleneck.stage4ArticulationBetaAlphaZ.toFixed(2);
+  if (
+    trimmed.includes(`-${s1Str}`) ||
+    trimmed.includes(`-${s3Str}`) ||
+    trimmed.includes(`-${s4Str}`)
+  ) {
+    return {
+      valid: false,
+      reason: "NUMERIC_SIGN_INVERSION_DETECTED",
+      sanitizedText: "",
+    };
+  }
+  return { valid: true, reason: "NANO_OUTPUT_VERIFIED", sanitizedText: trimmed };
+}
+
+/**
+ * Strips or replaces forbidden neurophysiological jargon (`Theta ERS`, `Alpha ERD`, `RMSSD`, `Beta/Alpha`)
+ * from Home & Parent Guide (`parentHomeEn` / `parentHomeKo`) so caregivers always receive warm,
+ * everyday explanations.
+ */
+export function cleanParentCaregiverText(
+  candidate: unknown,
+  fallback: string,
+  locale: "en" | "ko",
+): string {
+  if (typeof candidate !== "string" || candidate.trim().length < 30) {
+    return fallback;
+  }
+  let text = candidate.trim();
+  if (locale === "en") {
+    if (/[가-힣]/.test(text)) return fallback;
+    text = text
+      .replace(/\bfrontal\s+theta(?:\s+ers)?\b/gi, "two-step listening memory effort")
+      .replace(/\btheta\s+ers\b/gi, "listening memory effort")
+      .replace(/\btheta\b/gi, "memory effort")
+      .replace(/\balpha\s+erd\b/gi, "attentive listening focus")
+      .replace(/\bbeta\s*\/\s*alpha(?:\s+ratio)?\b/gi, "speech muscle effort")
+      .replace(/\brmssd\b/gi, "heart-rate recovery rhythm")
+      .replace(/\b(?:ers|erd)\b/gi, "focus response");
+    if (/\b(?:theta|rmssd|erd|ers|beta\/alpha)\b/i.test(text)) {
+      return fallback;
+    }
+    return text;
+  }
+  if (!/[가-힣]/.test(text)) return fallback;
+  if (
+    /Pre-prompt baseline|Applying Stair|Under <6h fragmented|Combining E01|From Step 1|Stage ① Pre-Prompt|Today’s |Population Base Model|Recommended Stepping Stone/i.test(
+      text,
+    )
+  ) {
+    return fallback;
+  }
+  text = text
+    .replace(/전두엽?\s*세타(?:파)?(?:\s*ERS)?/gi, "두 단계 기억 부담")
+    .replace(/세타\s*ERS|세타파?/gi, "기억 처리 부담")
+    .replace(/알파\s*ERD|알파파\s*억제|알파파/gi, "귀 기울여 듣는 집중 반응")
+    .replace(/베타\s*\/\s*알파(?:비)?/gi, "발음 근육 긴장도")
+    .replace(/심박변이도\s*\(?RMSSD\)?|RMSSD/gi, "심장 박동 회복 리듬")
+    .replace(/\b(?:Theta|Alpha|Beta|ERD|ERS|RMSSD)\b/gi, "집중·긴장 신호");
+  if (/\b(?:theta|rmssd|erd|ers|beta\/alpha)\b|세타|알파파|베타\/알파|RMSSD/i.test(text)) {
+    return fallback;
+  }
+  return text;
 }
 
 export function buildSanitizedContextPacket(
@@ -487,6 +933,8 @@ export function buildSanitizedContextPacket(
     routerEngine?: string;
     firestoreSync?: FirestoreSnapshotSyncState;
     remoteConfig?: RemoteConfigRuntimeState;
+    stage1Digest?: string;
+    stage1ValidatorStatus?: string;
   },
 ): SanitizedContextPacket {
   const profile = CASE_PROFILE_STORE[hybrid.activeCaseId] ?? CASE_PROFILE_STORE["EN-05"];
@@ -506,6 +954,9 @@ export function buildSanitizedContextPacket(
 
   const series = profile.afternoonStream.series;
   const fiveStageCaseTrajectory = extractFiveStageTrajectory(series, carry.edaThreshold);
+  const verifiedClinicalFacts = buildVerifiedClinicalFacts(hybrid);
+  const stage1Digest = opts?.stage1Digest ?? buildDeterministicStage1Digest(verifiedClinicalFacts);
+  const stage1ValidatorStatus = opts?.stage1ValidatorStatus ?? "DETERMINISTIC_FACT_SHEET_ACTIVE";
 
   const keyFeatureIds = [
     "watch:eda_slope",
@@ -632,6 +1083,9 @@ export function buildSanitizedContextPacket(
       fiveStageCaseTrajectory,
       recommendedStair: "stair_i_plus_1_visual_2clause_split",
     },
+    verifiedClinicalFacts,
+    stage1Digest,
+    stage1ValidatorStatus,
   };
 }
 
@@ -717,7 +1171,7 @@ export interface DomainSpecializedReports {
 
 /**
  * Generates deterministic, case-reactive 4-domain reports from Step 1–3 context
- * with strict EN ([0]) and KO ([1]) language separation.
+ * with strict EN ([0]) and KO ([1]) language separation and role-specific clinical depth.
  */
 export function buildDomainSpecializedReports(
   hybrid: HybridCalibrationState,
@@ -740,6 +1194,7 @@ export function buildDomainSpecializedReports(
   const carry = buildCarryOverSummary(hybrid, "en");
   const carryKo = buildCarryOverSummary(hybrid, "ko");
   const st5 = packet.afternoonVerification.fiveStageCaseTrajectory;
+  const spec = CASE_TARGET_SPECS[hybrid.activeCaseId] ?? CASE_TARGET_SPECS["EN-05"];
   const activeStair =
     DEVELOPMENTAL_STAIRCASE.find((s) => s.id === hybrid.selectedStairId) ?? DEVELOPMENTAL_STAIRCASE[1];
 
@@ -765,8 +1220,8 @@ export function buildDomainSpecializedReports(
     `케이스 ${hybrid.activeCaseId} · 누적 스트레스 ${cs.score0to100}→${cs.postTurnScore0to100}/100 (${cs.tier === "critical" ? "고위험" : cs.tier === "caution" ? "주의" : "안정"}) 기반 4대 행동 분별 및 각성 완화 코칭 전략`,
   ];
 
-  const defaultCoachDiffEn = `From Step 1–2 context (B₀ integral ∫${cs.netAccumulatedZMin} z·min, ΔT_cum ${cs.deltaThresholdCumZ.toFixed(2)}z, parent label: ${pLabel[0]}), the morning 11:05:40–11:06:00 snapshot showed steep palmar EDA slope (+3.70 z) with stillness (-0.42 z motion). Standard +2.00 z cutoff missed this (+1.78 z), whereas the personalized adapter (EDA T = +${carry.edaThreshold.toFixed(2)} z, w = ${carry.edaWeight.toFixed(2)}x) captured it at +2.94 z, separating silent pre-meltdown overload from high-motion sensory seeking (+2.35 z motion) and self-regulatory stereotypy.`;
-  const defaultCoachDiffKo = `Step 1~2 수집 맥락(개인 기저 B₀ 대비 미회복 적분 ∫${cs.netAccumulatedZMin} z·min, 누적 민감화 ΔT_cum ${cs.deltaThresholdCumZ.toFixed(2)}z, 부모 라벨: ${pLabel[1]})을 결합한 결과, 오전 11:05:40–11:06:00 전환 구간에서 신체 정지(움직임 -0.42 z) 속 손바닥 피부전도 기울기(+3.70 z) 급등이 확인되었습니다. 표준 고정 모델(+1.78 z < +2.00 z)이 놓친 조용한 전조를 개인화 어댑터(EDA T = +${carry.edaThreshold.toFixed(2)} z, 가중치 ${carry.edaWeight.toFixed(2)}x → +2.94 z)로 포착하여, 활동량이 높은 감각추구(+2.35 z) 및 자기조절 상동행동과 명확히 분리했습니다.`;
+  const defaultCoachDiffEn = `From Step 1–2 context (B₀ integral ∫${cs.netAccumulatedZMin} z·min, ΔT_cum ${cs.deltaThresholdCumZ.toFixed(2)}z, parent label: ${pLabel[0]}), the morning 11:05:40–11:06:00 KST snapshot showed steep palmar Watch EDA rate-of-change (+3.70 z, +3.1 z/min) coupled with physical stillness (-0.42 z motion). The standard +2.00 z cutoff missed this silent surge (+1.78 z), whereas the personalized adapter (EDA T_i = +${carry.edaThreshold.toFixed(2)} z, w_i = ${carry.edaWeight.toFixed(2)}x) captured it 30s early at +2.94 z—cleanly differentiating pre-meltdown autonomic overload from high-motion sensory seeking (+2.35 z motion, +0.48 z EDA), self-regulatory stereotypy (${cs.stereotypyLinearMultiplier} tonic rise), and goal-directed tantrums. Intervene before table transitions whenever 60s Watch EDA slope crosses +${carry.edaThreshold.toFixed(2)} z.`;
+  const defaultCoachDiffKo = `Step 1~2 수집 맥락(개인 기저 B₀ 대비 미회복 적분 ∫${cs.netAccumulatedZMin} z·min, 누적 민감화 ΔT_cum ${cs.deltaThresholdCumZ.toFixed(2)}z, 부모 라벨: ${pLabel[1]})을 결합한 결과, 오전 11:05:40–11:06:00 KST 전환 스냅샷에서 신체 정지(움직임 -0.42 z) 속 손바닥 피부전도 변화율(+3.70 z, +3.1 z/min) 급등이 확인되었습니다. 표준 고정 모델(+1.78 z < +2.00 z)이 놓친 조용한 전조를 개인화 어댑터(보정 파라미터 EDA T_i = +${carry.edaThreshold.toFixed(2)} z, 가중치 w_i = ${carry.edaWeight.toFixed(2)}x → +2.94 z)로 30초 선행 포착하여, 활동량이 높은 감각추구(움직임 +2.35 z, EDA +0.48 z), 자기조절 상동행동(기저 불안 비례 ${cs.stereotypyLinearMultiplier}), 목표 지향적 떼쓰기와 명확히 분리했습니다. 교실 착석·정리 전환 지시 전 60초 손목 EDA 기울기가 +${carry.edaThreshold.toFixed(2)} z를 넘기 전에 선제 개입하세요.`;
 
   // 2) SLP & Classroom Teacher Report
   const slpHeadline: [string, string] = [
@@ -775,24 +1230,27 @@ export function buildDomainSpecializedReports(
   ];
 
   const defaultSlpRefusalEn = st5.refusalRuledOut
-    ? `Stage ① Pre-Prompt EDA (+${st5.stage1PrePromptEdaZ.toFixed(2)} z) was BELOW the morning parent-calibrated threshold (T = +${carry.edaThreshold.toFixed(2)} z) and Stage ② Alpha ERD (${st5.stage2AlphaErdZ.toFixed(2)} z) confirmed attentive listening. The child did NOT refuse the lesson.`
-    : `Stage ① Pre-Prompt EDA (+${st5.stage1PrePromptEdaZ.toFixed(2)} z) was ALREADY ABOVE the morning parent-calibrated threshold (T = +${carry.edaThreshold.toFixed(2)} z) with Cumulative Stress at ${cs.score0to100}/100 before the prompt. This is pre-existing autonomic saturation, not language defiance.`;
+    ? `Stage ① Pre-Prompt Watch EDA (+${st5.stage1PrePromptEdaZ.toFixed(2)} z) started safely BELOW the morning parent-calibrated threshold (T_eda = +${carry.edaThreshold.toFixed(2)} z, Verdict: REFUSAL_RULED_OUT) and Stage ② Alpha ERD (${st5.stage2AlphaErdZ.toFixed(2)} z) confirmed active auditory attention. The child was NOT refusing; the bottleneck emerged specifically on ${spec.targetEn}.`
+    : `Stage ① Pre-Prompt Watch EDA (+${st5.stage1PrePromptEdaZ.toFixed(2)} z) was ALREADY ABOVE the morning parent-calibrated threshold (T_eda = +${carry.edaThreshold.toFixed(2)} z, Verdict: PRE_OVERLOAD_DETECTED) with Cumulative Stress at ${cs.score0to100}/100 before the prompt. This is pre-existing autonomic saturation on ${spec.targetEn}, not willful defiance.`;
 
   const defaultSlpRefusalKo = st5.refusalRuledOut
-    ? `Stage ① 자극 제시 전 기저 EDA(+${st5.stage1PrePromptEdaZ.toFixed(2)} z)가 오전 부모 보정 임계선(T = +${carry.edaThreshold.toFixed(2)} z)보다 낮게 출발했고, Stage ② 알파파 억제(${st5.stage2AlphaErdZ.toFixed(2)} z)로 주의 집중이 확인되었습니다. 즉 ‘공부하기 싫어서 내는 행동 짜증’이 아님이 생체 근거로 확증됩니다.`
-    : `Stage ① 자극 제시 전 기저 EDA(+${st5.stage1PrePromptEdaZ.toFixed(2)} z)가 이미 오전 부모 보정 임계선(T = +${carry.edaThreshold.toFixed(2)} z)을 초과했고 누적 스트레스가 ${cs.score0to100}/100에 달해 있었습니다. 이는 고의적 반항이나 어휘 무지가 아니라 수업 시작 전 감각·자율신경 포화 상태입니다.`;
+    ? `Stage ① 자극 제시 전 기저 손목 EDA(+${st5.stage1PrePromptEdaZ.toFixed(2)} z)가 오전 부모 보정 임계선(T_eda = +${carry.edaThreshold.toFixed(2)} z)보다 낮게 출발(판정: REFUSAL_RULED_OUT)했고, Stage ② 알파파 억제(${st5.stage2AlphaErdZ.toFixed(2)} z)로 교사 음성 청각 주의가 확증되었습니다. 즉 고의적 학습 거부가 아니라 ${spec.targetKo} 구간에서 발생한 순수 언어·조음 병목입니다.`
+    : `Stage ① 자극 제시 전 기저 손목 EDA(+${st5.stage1PrePromptEdaZ.toFixed(2)} z)가 이미 오전 부모 보정 임계선(T_eda = +${carry.edaThreshold.toFixed(2)} z)을 초과(판정: PRE_OVERLOAD_DETECTED)했고 누적 스트레스가 ${cs.score0to100}/100에 달해 있었습니다. 이는 고의적 반항이 아니라 ${spec.targetKo} 진입 전 감각·자율신경 포화 상태입니다.`;
 
-  const defaultSlpBottleneckEn = `In Case ${hybrid.activeCaseId}, Stage ③ Frontal Theta reached +${st5.stage3SilenceThetaZ.toFixed(2)} z, Stage ④ Beta/Alpha reached +${st5.stage4UtteranceBetaAlphaZ.toFixed(2)} z, and Stage ⑤ (+5s) Residual EDA remained at +${st5.stage5ResidualEdaZ.toFixed(2)} z. Syntax assessment: ${profile.metadata.verifiedSyntaxStage[0]}. Phonology assessment: ${profile.metadata.verifiedPhonologyStage[0]}.`;
-  const defaultSlpBottleneckKo = `선택된 케이스 ${hybrid.activeCaseId}에서 Stage ③(1.8초 침묵) 전두 세타는 +${st5.stage3SilenceThetaZ.toFixed(2)} z, Stage ④(발화 구간) 베타/알파비는 +${st5.stage4UtteranceBetaAlphaZ.toFixed(2)} z, Stage ⑤(발화 후 +5초) 잔류 EDA는 +${st5.stage5ResidualEdaZ.toFixed(2)} z를 기록했습니다. 구문 판독: ${profile.metadata.verifiedSyntaxStage[1]}. 음운·조음 판독: ${profile.metadata.verifiedPhonologyStage[1]}.`;
+  const defaultSlpBottleneckEn = `In Case ${hybrid.activeCaseId}, Stage ③ (1.8s silence) Frontal Theta reached +${st5.stage3SilenceThetaZ.toFixed(2)} z, Stage ④ (utterance) Beta/Alpha reached +${st5.stage4UtteranceBetaAlphaZ.toFixed(2)} z (local palmar EDA peak +${spec.localEdaPeakZ.toFixed(2)} z on ${spec.phonemeEn}), and Stage ⑤ (+5s post-turn) Residual EDA remained at +${st5.stage5ResidualEdaZ.toFixed(2)} z (Cumulative Stress ${cs.score0to100}→${cs.postTurnScore0to100}/100). Syntax: ${profile.metadata.verifiedSyntaxStage[0]}. Phonology: ${profile.metadata.verifiedPhonologyStage[0]}.`;
+  const defaultSlpBottleneckKo = `케이스 ${hybrid.activeCaseId}의 5단계 생체·음성 분석 결과, Stage ③(1.8초 침묵) 전두 세타 +${st5.stage3SilenceThetaZ.toFixed(2)} z, Stage ④(발화 구간) 베타/알파비 +${st5.stage4UtteranceBetaAlphaZ.toFixed(2)} z(${spec.phonemeKo} 구간 국소 EDA 피크 +${spec.localEdaPeakZ.toFixed(2)} z), Stage ⑤(발화 후 +5초) 잔류 EDA +${st5.stage5ResidualEdaZ.toFixed(2)} z(누적 스트레스 ${cs.score0to100}→${cs.postTurnScore0to100}/100)를 기록했습니다. 구문 판독: ${profile.metadata.verifiedSyntaxStage[1]}. 음운·조음 판독: ${profile.metadata.verifiedPhonologyStage[1]}.`;
 
-  // 3) Home & Parent Guide Report
+  const defaultStairNextStepEn = `Prescribed Stepping Stone (${activeStair.levelTag[0]} · ${spec.cardsEn}): ${spec.scriptEn} Enforce a 5-second post-turn recovery wait until Watch EDA drops below +${carry.edaThreshold.toFixed(2)} z (expected residual: ${activeStair.expectedResidualLabel[0]}). ${spec.avoidEn}`;
+  const defaultStairNextStepKo = `권장 발달 계단 (${activeStair.levelTag[1]} · ${spec.cardsKo}): ${spec.scriptKo} 각 단계 발화 후 반드시 5초간 회복 대기 시간을 두어 손목 잔류 EDA가 보정 임계선(+${carry.edaThreshold.toFixed(2)} z) 아래로 내려간 것을 확인하세요(예상 잔류 부하: ${activeStair.expectedResidualLabel[1]}). ${spec.avoidKo}`;
+
+  // 3) Home & Parent Guide Report (100% free of neurophysiological jargon)
   const parentHeadline: [string, string] = [
     `Home–School Loop for ${profile.metadata.childAlias[0]} · ${sleepEn} & Evening Co-Regulation Guide`,
     `${profile.metadata.childAlias[1]} 가정–치료실 연계 가이드 · 당일 ${sleepKo} 영향 및 가정 내 대응 체크포인트`,
   ];
 
-  const defaultParentImpactEn = `Today’s ${sleepEn} and ${hybrid.modifiers.noise === "noisy_transition" ? "noisy transition setting" : "classroom setting"} elevated baseline tonic stress to ${cs.score0to100}/100 (post-lesson ${cs.postTurnScore0to100}/100), lowering the child’s effective frustration threshold by ${cs.deltaThresholdCumZ.toFixed(2)} z to T = +${carry.edaThreshold.toFixed(2)} z. In the afternoon lesson, your morning label (${pLabel[0]}) prevented the teacher from misreading task strain as willful misbehavior.`;
-  const defaultParentImpactKo = `오늘 아침 기록해 주신 ${sleepKo}과 ${hybrid.modifiers.noise === "noisy_transition" ? "전환 시간 소음 변인" : "실내 환경 변인"}으로 인해 수업 전 누적 스트레스 부하가 ${cs.score0to100}/100(수업 직후 ${cs.postTurnScore0to100}/100)로 상승했고, 유효 과부하 임계치가 ${cs.deltaThresholdCumZ.toFixed(2)} z만큼 낮아져 T = +${carry.edaThreshold.toFixed(2)} z로 민감화되었습니다. 부모님의 오전 라벨링(${pLabel[1]}) 덕분에 오후 선생님이 아이의 멈칫거림을 ‘고집이나 반항’으로 오해하지 않고 디딤돌 카드로 안전하게 도울 수 있었습니다.`;
+  const defaultParentImpactEn = `Because of today’s ${hybrid.modifiers.sleep === "under_6h" ? "shorter, broken sleep (under 6 hours)" : "steady 8-hour rest"} and ${hybrid.modifiers.noise === "noisy_transition" ? "busy transition noise" : "afternoon classroom fatigue"}, your child’s daily stress tank started higher at ${cs.score0to100}/100 (and reached ${cs.postTurnScore0to100}/100 after the lesson), making their comfort threshold more sensitive (T = +${carry.edaThreshold.toFixed(2)} z). Thanks to your morning observation (${pLabel[0]}), the teacher immediately knew your child was listening carefully and working hard on ${spec.cardsEn} rather than being stubborn or refusing.`;
+  const defaultParentImpactKo = `오늘 아침 기록해 주신 ${hybrid.modifiers.sleep === "under_6h" ? "6시간 미만의 짧은 수면" : "8시간의 안정된 수면"}과 ${hybrid.modifiers.noise === "noisy_transition" ? "복도·교실 전환 소음" : "오후 피로감"}의 영향으로 아이의 하루 긴장 에너지가 수업 전 ${cs.score0to100}/100(수업 직후 ${cs.postTurnScore0to100}/100)까지 차올라 평소보다 작은 자극에도 쉽게 지칠 수 있는 상태(유효 임계선 T = +${carry.edaThreshold.toFixed(2)} z)였습니다. 부모님이 아침에 남겨 주신 관찰 기록(${pLabel[1]}) 덕분에 선생님이 아이의 멈칫거림을 '고집이나 반항'으로 오해하지 않고, ${spec.cardsKo}를 활용해 아이 속도에 맞춰 따뜻하게 도울 수 있었습니다.`;
 
   // 4) Clinical & Phenotype Research Report
   const researchHeadline: [string, string] = [
@@ -800,16 +1258,21 @@ export function buildDomainSpecializedReports(
     `다중 논문(E01–E05) 인과 합성 및 어댑터 라우팅 → ${carryKo.activeSubmodel.codeLabel[1]} (+ 신규 후보 표현형-D)`,
   ];
 
-  const defaultResearchCausalEn = `Combining E01 (pre-onset HR +22% ~58s ahead) and E03 (wrist EDA slope AUROC 0.80–0.84) with E04 (frontal Theta/Beta task load) while holding 60s H10 RMSSD (-7.5z) as E01/E05 context-only (w=0.65x) lifted 75-episode 5-class Macro-F1 from 48.8% to 96.0% and separated all 10 EN/KO speech bottleneck cases (100.0%).`;
-  const defaultResearchCausalKo = `E01(행동 58초 전 심박 +22% 선행 상승)과 E03(손목 EDA 기울기·가속도 결합 AUROC 0.80–0.84), E04(전두 세타/베타 인지 부하)를 결합하고 60초 초단기 H10 RMSSD(-7.5z)를 E01 반례·E05 구간 한계에 따라 맥락 참조(w=0.65x)로 고정한 결과, 75개 에피소드 5대 행동 분류 Macro-F1이 48.8%에서 96.0%로 향상되었고 한·영 10종 음성 병목 케이스를 100.0%(10/10) 정확히 분리했습니다.`;
+  const defaultResearchCausalEn = `Combining E01 (pre-onset HR +22% ~58s ahead, where RMSSD occasionally rose prior to behavioral bursts) and E03 (wrist EDA slope +3.70z / +3.1z/min, AUROC 0.80–0.84) with E04 (cortical task-load elevation) while holding 60s Polar H10 RMSSD (-7.50z) as E01/E05 Context-Only (w=${carry.rmssdWeight.toFixed(2)}x, solo alarm excluded due to ultra-short 60s window variance) lifted 75-episode 5-class Macro-F1 from 48.8% to 96.0% and separated all 10 EN/KO speech bottleneck cases (100.0%). In Case ${hybrid.activeCaseId}, the 5-stage signature (Stage ① Pre-Prompt EDA +${st5.stage1PrePromptEdaZ.toFixed(2)}z vs T=+${carry.edaThreshold.toFixed(2)}z → Stage ② Alpha ERD ${st5.stage2AlphaErdZ.toFixed(2)}z → Stage ③ Frontal Theta +${st5.stage3SilenceThetaZ.toFixed(2)}z → Stage ④ Beta/Alpha +${st5.stage4UtteranceBetaAlphaZ.toFixed(2)}z [local EDA +${spec.localEdaPeakZ.toFixed(2)}z] → Stage ⑤ Residual EDA +${st5.stage5ResidualEdaZ.toFixed(2)}z) supports Candidate Phenotype-D sub-cluster bifurcation under dual syntactic-phonological load.`;
+  const defaultResearchCausalKo = `E01(행동 58초 전 심박 +22% 선행 상승 및 일부 에피소드에서 발현 직전 RMSSD가 역설적으로 상승한 반례)과 E05(60초 초단기 HRV 구간의 분산 한계)에 근거해 Polar H10 60초 RMSSD(-7.50z)의 단독 경보를 배제하고 보조 맥락(Context-Only, 가중치 w=${carry.rmssdWeight.toFixed(2)}x)으로 고정한 뒤, E03(손목 EDA 변화율 +3.70z / +3.1z/min, AUROC 0.80–0.84) 및 E04(대뇌 전두 세타·베타 과제 부하)를 결합한 결과 75개 에피소드 5대 행동 분류 Macro-F1이 48.8%에서 96.0%로 향상되었고 한·영 10종 음성 병목 케이스를 100.0%(10/10) 분리했습니다. 케이스 ${hybrid.activeCaseId}의 5단계 생체 시그니처(Stage ① 기저 EDA +${st5.stage1PrePromptEdaZ.toFixed(2)}z vs T=+${carry.edaThreshold.toFixed(2)}z → Stage ② 알파 ERD ${st5.stage2AlphaErdZ.toFixed(2)}z → Stage ③ 전두 세타 +${st5.stage3SilenceThetaZ.toFixed(2)}z → Stage ④ 베타/알파 +${st5.stage4UtteranceBetaAlphaZ.toFixed(2)}z [국소 EDA +${spec.localEdaPeakZ.toFixed(2)}z] → Stage ⑤ 잔류 EDA +${st5.stage5ResidualEdaZ.toFixed(2)}z)는 구문 작업기억과 조음 운동 부하가 비선형 중첩되는 신규 후보 표현형-D(Candidate Phenotype-D) 하위 군집 분리 가설을 뒷받침합니다.`;
 
   // Validate language purity and type safety (typeof === "string") of any live Gemini overrides
   const safeEn = (candidate: unknown, fallback: string) =>
-    typeof candidate === "string" && candidate.trim().length > 15 && !/[가-힣]/.test(candidate)
+    typeof candidate === "string" && candidate.trim().length > 25 && !/[가-힣]/.test(candidate)
       ? candidate.trim()
       : fallback;
   const safeKo = (candidate: unknown, fallback: string) =>
-    typeof candidate === "string" && candidate.trim().length > 15 && /[가-힣]/.test(candidate)
+    typeof candidate === "string" &&
+    candidate.trim().length > 25 &&
+    /[가-힣]/.test(candidate) &&
+    !/Pre-prompt baseline|Applying Stair|Under <6h fragmented|Combining E01|From Step 1|Stage ① Pre-Prompt|Today’s |Population Base Model|Recommended Stepping Stone/i.test(
+      candidate,
+    )
       ? candidate.trim()
       : fallback;
   const safeChecklist = (
@@ -834,11 +1297,11 @@ export function buildDomainSpecializedReports(
       ],
       arousalCoachingStrategy: [
         cs.score0to100 >= 70
-          ? `High Cumulative Stress (${cs.score0to100}/100, meltdown risk ${cs.meltdownRiskMultiplier}): Pause multi-step transitions when Watch EDA slope exceeds +${carry.edaThreshold.toFixed(2)} z with low motion. Provide a 3-minute low-stimulation sensory break card until EDA drops below +1.30 z.`
-          : `Moderate/Stable Cumulative Stress (${cs.score0to100}/100): Maintain visual transition timer and monitor 60s Watch EDA slope against calibrated T = +${carry.edaThreshold.toFixed(2)} z.`,
+          ? `High Cumulative Stress (${cs.score0to100}→${cs.postTurnScore0to100}/100, meltdown risk ${cs.meltdownRiskMultiplier}): Pause multi-step transitions when 60s Watch EDA slope (+3.1 z/min) exceeds calibrated T_i = +${carry.edaThreshold.toFixed(2)} z (w_i = ${carry.edaWeight.toFixed(2)}x) with low motion (-0.42 z). Provide a 3-minute low-stimulation sensory break card until Watch EDA drops below +1.30 z.`
+          : `Moderate/Stable Cumulative Stress (${cs.score0to100}→${cs.postTurnScore0to100}/100): Maintain visual transition timer and monitor 60s Watch EDA slope (+3.1 z/min snapshot benchmark) against calibrated T_i = +${carry.edaThreshold.toFixed(2)} z (w_i = ${carry.edaWeight.toFixed(2)}x).`,
         cs.score0to100 >= 70
-          ? `고위험 누적 스트레스(${cs.score0to100}/100, 멜트다운 위험 ${cs.meltdownRiskMultiplier}): 움직임 없이 손목 EDA 기울기가 보정 임계선(+${carry.edaThreshold.toFixed(2)} z)을 넘을 때는 다단계 전환 지시를 즉시 멈추고, 3분간 조용한 감각 휴식 카드를 제시해 EDA가 +1.30 z 아래로 내려온 뒤 활동을 재개하세요.`
-          : `안정/주의 누적 스트레스(${cs.score0to100}/100): 시각적 전환 타이머를 유지하면서 60초 손목 EDA 기울기가 보정 임계선(T = +${carry.edaThreshold.toFixed(2)} z) 아래에 머무는지 관찰하세요.`,
+          ? `고위험 누적 스트레스(${cs.score0to100}→${cs.postTurnScore0to100}/100, 멜트다운 위험 ${cs.meltdownRiskMultiplier}): 움직임 없이(-0.42 z) 60초 손목 EDA 기울기(+3.1 z/min)가 보정 임계선(T_i = +${carry.edaThreshold.toFixed(2)} z, 가중치 w_i = ${carry.edaWeight.toFixed(2)}x)을 넘을 때는 다단계 전환 지시를 즉시 멈추고, 3분간 조용한 감각 휴식 카드를 제시해 EDA가 +1.30 z 아래로 내려온 뒤 활동을 재개하세요.`
+          : `안정/주의 누적 스트레스(${cs.score0to100}→${cs.postTurnScore0to100}/100): 시각적 전환 타이머를 유지하면서 60초 손목 EDA 변화율(+3.1 z/min 스냅샷 기준)이 보정 임계선(T_i = +${carry.edaThreshold.toFixed(2)} z, 가중치 w_i = ${carry.edaWeight.toFixed(2)}x) 아래에 머무는지 관찰하세요.`,
       ],
       actionChecklist: safeChecklist([
         [
@@ -846,8 +1309,8 @@ export function buildDomainSpecializedReports(
           `1. 전환 전 각성 게이트 확인: 정리나 착석 전환 지시를 내리기 전에 손목 EDA 기울기가 보정 임계선(+${carry.edaThreshold.toFixed(2)} z) 아래인지 먼저 확인합니다.`,
         ],
         [
-          `2. Differential Rule: High motion (+2.35 z) with stable EDA (+0.48 z) = Sensory Seeking (redirect to motor play); Low motion (-0.42 z) with steep EDA (+3.70 z) = Pre-Meltdown Overload (reduce demands).`,
-          `2. 4대 행동 분별 규칙: 높은 움직임(+2.35 z)+낮은 EDA(+0.48 z)는 감각추구 놀이로 유도하고, 정지 상태(-0.42 z)+급격한 EDA 상승(+3.70 z)은 멜트다운 전조이므로 즉시 요구 수준을 낮춥니다.`,
+          `2. Differential Rule: High motion (+2.35 z) with stable EDA (+0.48 z) = Sensory Seeking (redirect to motor play); Low motion (-0.42 z) with steep EDA (+3.70 z, +3.1 z/min) = Pre-Meltdown Overload (reduce demands).`,
+          `2. 4대 행동 분별 규칙: 높은 움직임(+2.35 z)+낮은 EDA(+0.48 z)는 감각추구 놀이로 유도하고, 정지 상태(-0.42 z)+급격한 EDA 상승(+3.70 z, +3.1 z/min)은 멜트다운 전조이므로 즉시 요구 수준을 낮춥니다.`,
         ],
         [
           `3. H10 HRV Context Rule: Treat 60s RMSSD drops (-7.5 z to -10.0 z) as supportive autonomic context (◇ w=${carry.rmssdWeight.toFixed(2)}x) rather than a solo alarm.`,
@@ -868,23 +1331,17 @@ export function buildDomainSpecializedReports(
       ],
       bottleneckBreakdown: [defaultSlpBottleneckEn, defaultSlpBottleneckKo],
       stairNextStepGuide: [
-        safeEn(
-          liveOverrides?.stairNextStepEn,
-          `Recommended Stepping Stone (${activeStair.levelTag[0]}): ${activeStair.title[0]}. ${activeStair.linguisticSpec[0]}. Expected post-turn residual load: ${activeStair.expectedResidualLabel[0]}.`,
-        ),
-        safeKo(
-          liveOverrides?.stairNextStepKo,
-          `권장 발달 계단 (${activeStair.levelTag[1]}): ${activeStair.title[1]}. ${activeStair.linguisticSpec[1]}. 예상 발화 후 잔류 부하: ${activeStair.expectedResidualLabel[1]}.`,
-        ),
+        safeEn(liveOverrides?.stairNextStepEn, defaultStairNextStepEn),
+        safeKo(liveOverrides?.stairNextStepKo, defaultStairNextStepKo),
       ],
       actionChecklist: safeChecklist([
         [
-          `1. Classroom Script (${activeStair.levelTag[0]}): ${activeStair.teacherScript.en}`,
-          `1. 내일 수업 제시문 (${activeStair.levelTag[1]}): ${activeStair.teacherScript.ko}`,
+          `1. Verbatim Classroom Script (${activeStair.levelTag[0]} · ${spec.cardsEn}): ${spec.scriptEn}`,
+          `1. 내일 수업 즉시 실행 대사 (${activeStair.levelTag[1]} · ${spec.cardsKo}): ${spec.scriptKo}`,
         ],
         [
-          `2. Decouple Syntax from Articulation: Never correct word-final coda pronunciation while the child is holding a 2-clause spatial command in working memory.`,
-          `2. 구문 과제와 조음 교정 분리: 아이가 2단계 지시문을 기억해 수행하는 도중에는 어말 받침이나 유음 발음을 동시에 지적하지 마세요.`,
+          `2. Target Phoneme & Pitfall Guard: ${spec.avoidEn}`,
+          `2. 목표 음소·어휘 분리 및 역효과 방지: ${spec.avoidKo}`,
         ],
         [
           `3. +5s Residual Recovery Check: Wait 5 seconds after each turn until Watch EDA drops below +${carry.edaThreshold.toFixed(2)} z before giving the next prompt.`,
@@ -900,29 +1357,29 @@ export function buildDomainSpecializedReports(
       ],
       headline: parentHeadline,
       sleepAndConditionImpact: [
-        safeEn(liveOverrides?.parentHomeEn, defaultParentImpactEn),
-        safeKo(liveOverrides?.parentHomeKo, defaultParentImpactKo),
+        cleanParentCaregiverText(liveOverrides?.parentHomeEn, defaultParentImpactEn, "en"),
+        cleanParentCaregiverText(liveOverrides?.parentHomeKo, defaultParentImpactKo, "ko"),
       ],
       homeResponseGuide: [
         cs.postTurnScore0to100 >= 70
-          ? `After school today, cumulative stress is elevated (${cs.postTurnScore0to100}/100). Keep home routines predictable, use 1-step visual cues ("First shoes in basket"), and avoid demanding multi-step explanations during evening cleanup.`
-          : `After school today, cumulative stress recovered to ${cs.postTurnScore0to100}/100. Practice playful 1-word naming at home without time pressure and celebrate 1-step visual card successes.`,
+          ? `After school today, your child’s energy tank is working hard (${cs.postTurnScore0to100}/100). Tonight at home, show one picture or object cue at a time (${spec.cardsEn}), say one short sentence such as "First let's put the red block in the box," and pause 5 calm seconds before asking the next step.`
+          : `After school today, your child’s daily stress level settled well (${cs.postTurnScore0to100}/100). Tonight at home, enjoy relaxed single-word naming play with ${spec.cardsEn}, pausing 5 calm seconds between turns and praising every try without rushing pronunciation.`,
         cs.postTurnScore0to100 >= 70
-          ? `하원 시점 누적 스트레스 부하가 ${cs.postTurnScore0to100}/100로 높게 남아 있습니다. 오늘 저녁 가정에서는 정리나 식사 전환 시 긴 두 문장 지시 대신 시각 카드 한 장씩만 제시하고 충분한 휴식을 주세요.`
-          : `하원 시점 누적 스트레스가 ${cs.postTurnScore0to100}/100로 안정 회복되었습니다. 가정에서도 놀이 중에 편안하게 단일 단어 이름을 부르며 성공 경험을 격려해 주세요.`,
+          ? `하원 시점 아이의 하루 피로·긴장 부하가 ${cs.postTurnScore0to100}/100로 높게 남아 있습니다. 오늘 저녁 가정에서는 정리나 식사 전환 시 두 가지 지시를 한꺼번에 말하지 말고, ${spec.cardsKo}처럼 시각 단서를 한 번에 한 장씩 보여주며 5초간 여유 있게 기다려 주세요.`
+          : `하원 시점 아이의 하루 긴장도가 ${cs.postTurnScore0to100}/100로 편안하게 회복되었습니다. 오늘 저녁에는 ${spec.cardsKo}를 활용해 급하게 발음을 교정하기보다 5초씩 여유를 두고 즐거운 단일 단어 놀이로 성공 경험을 칭찬해 주세요.`,
       ],
       tomorrowLabelingChecklist: safeChecklist([
         [
-          "1. Overnight Sleep Log: Record if sleep was under 6h or had night awakenings so tomorrow’s morning threshold (ΔT = -0.15 z) adjusts automatically.",
+          "1. Overnight Sleep Log: Record if sleep was under 6h or had night awakenings so tomorrow’s morning comfort threshold (-0.15 z) adjusts automatically.",
           "1. 야간 수면 컨디션 체크: 수면 시간이 6시간 미만이거나 새벽 각성이 있었는지 등원 전 선택해 주시면 오전 임계치(-0.15 z 민감화)가 자동 반영됩니다.",
         ],
         [
-          "2. Morning Transition Observation: When presenting the cleanup basket, note whether the child freezes quietly (Pre-Meltdown) or moves actively (Sensory Seeking).",
-          "2. 오전 정리 전환 관찰: 정리 바구니를 놓았을 때 아이가 움직임 없이 굳으며 긴장하는지(멜트다운 전조), 활발히 움직이는지(감각추구) 라벨링해 주세요.",
+          "2. Morning Transition Observation: When presenting the cleanup basket, note whether your child freezes quietly with tense hands (Pre-Meltdown) or moves around actively (Sensory Seeking).",
+          "2. 오전 정리 전환 관찰: 정리 바구니를 놓았을 때 아이가 움직임 없이 조용히 굳으며 긴장하는지(멜트다운 전조), 활발히 몸을 움직이는지(감각추구) 라벨링해 주세요.",
         ],
         [
-          "3. Privacy Assurance: Your free-text notes stay strictly on your device and are never transmitted externally; only structured condition codes sync to the teacher’s lens.",
-          "3. 프라이버시 안심 보호: 부모님이 적으신 자유 서술 메모는 기기 내부에서만 사용된 뒤 외부로 전송되지 않으며, 구조화된 컨디션 코드만 전달됩니다.",
+          "3. Arrival Energy & Privacy Assurance: Check morning fatigue/noise level; your free-text notes stay strictly on your phone and only safe condition tags share with the teacher.",
+          "3. 등원 피로도 체크 및 프라이버시 보호: 아침 피로·주변 소음 여부만 버튼으로 선택해 주세요. 자유 메모는 기기 안에서만 보호되며 외부로 전송되지 않습니다.",
         ],
       ]),
     },
@@ -989,7 +1446,9 @@ export interface HybridLiveReportResult {
  * Phase 4 Hybrid Execution Pipeline:
  * 1) Verifies App Check token first (ensureAppCheck() -> getAI())
  * 2) Stage 1 Brief via getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_DEVICE, inCloudParams: { model: 'gemini-3.5-flash-lite' } })
- * 3) Stage 2 4-Domain Report via getGenerativeModel(ai, { mode: InferenceMode.ONLY_IN_CLOUD }) with strict KO/EN language separation
+ *    with compact ~380-token `verifiedClinicalFacts` injection and deterministic sign/refusal validator (`validateStage1NanoDigest`)
+ * 3) Stage 2 4-Domain Report via getGenerativeModel(ai, { mode: InferenceMode.ONLY_IN_CLOUD }) receiving Stage 1 `stage1Digest`
+ *    and role-specific clinical/classroom/caregiver/research constraints
  */
 export async function runHybridLiveReport(
   hybrid: HybridCalibrationState,
@@ -1001,6 +1460,9 @@ export async function runHybridLiveReport(
   const trial = CORPUS_TRIALS.find((t) => t.id === hybrid.activeTrialId) ?? CORPUS_TRIALS[1];
   const stamp = nowKstStamp();
   const rcState = getRemoteConfigState();
+  const verifiedClinicalFacts = buildVerifiedClinicalFacts(hybrid);
+  const deterministicDigestEn = buildDeterministicStage1Digest(verifiedClinicalFacts);
+  const spec = CASE_TARGET_SPECS[hybrid.activeCaseId] ?? CASE_TARGET_SPECS["EN-05"];
 
   let onDeviceSource: "on_device" | "on_device_fallback" = "on_device_fallback";
   let stage1SdkMode = "PREFER_ON_DEVICE → on_device_local_guard";
@@ -1008,12 +1470,14 @@ export async function runHybridLiveReport(
     "On-Device Privacy Gate (Local Deterministic Guard)",
     "온디바이스 보호 게이트 (기기 내장 보호 엔진)",
   ];
+  let stage1Digest = deterministicDigestEn;
+  let stage1ValidatorStatus = "DETERMINISTIC_FACT_SHEET_ACTIVE";
   let onDeviceCustomEn: string | null = null;
 
   const appCheckDiag = await verifyAppCheckConnection();
 
   // Stage 1: Official Firebase AI Logic Hybrid SDK (`InferenceMode.PREFER_ON_DEVICE`)
-  // Only invoked when local Chrome Gemini Nano is available so it never falsely labels local guard as Cloud Auto-Fallback
+  // Feeds compact 350-450 token `verifiedClinicalFacts` block and validates Nano output against sign/refusal flips
   try {
     const modelApi = (globalThis as unknown as { LanguageModel?: { availability?: (o: unknown) => Promise<string> } })
       .LanguageModel;
@@ -1025,14 +1489,14 @@ export async function runHybridLiveReport(
         inCloudParams: { model: rcState.geminiCloudModel },
         onDeviceParams: {
           createOptions: textOptions,
-          promptOptions: { responseConstraint: wording },
         },
       });
       const stage1Prompt = [
-        "Write exactly two sentences using the allowed words.",
-        `Pre-prompt EDA z=${trial.child.prePromptBaselineZ.toFixed(2)} vs calibrated T=${carry.edaThreshold.toFixed(2)}.`,
-        "Sentence 1: The watch estimate and the recorded response share a time window.",
-        "Sentence 2: Review the original observation for context.",
+        "You are the SynapBridge Life Stage 1 On-Device Clinical Fact Gate (Gemini Nano).",
+        "Summarize the pre-verified clinical facts below in exactly 2 concise English sentences (zero Korean characters).",
+        `Sentence 1 MUST state Case ${verifiedClinicalFacts.caseId} Verdict=${verifiedClinicalFacts.refusalAndAttentionCheck.verdict} (${verifiedClinicalFacts.refusalAndAttentionCheck.comparisonFact}) and ${verifiedClinicalFacts.refusalAndAttentionCheck.auditoryAttentionFact}.`,
+        `Sentence 2 MUST cite ${verifiedClinicalFacts.isolatedBottleneck.stage3Verdict}, Stage 4 (${verifiedClinicalFacts.isolatedBottleneck.stage4TargetPhonemeAndLexicalSpec}, Beta/Alpha +${verifiedClinicalFacts.isolatedBottleneck.stage4ArticulationBetaAlphaZ.toFixed(2)}z), CumStress ${verifiedClinicalFacts.isolatedBottleneck.cumulativeStressPreToPost}, and ${verifiedClinicalFacts.prescribedStair.levelTag} (${verifiedClinicalFacts.prescribedStair.recoveryWaitRule}).`,
+        "VerifiedClinicalFacts JSON: " + JSON.stringify(verifiedClinicalFacts),
       ].join("\n");
       const { response } = await preferOnDeviceModel.generateContent(stage1Prompt);
       const txt = typeof response.text === "function" ? response.text().trim() : "";
@@ -1043,7 +1507,12 @@ export async function runHybridLiveReport(
           "On-Device Privacy Gate (Chrome Gemini Nano)",
           "온디바이스 보호 게이트 (Chrome Gemini Nano 실행)",
         ];
-        onDeviceCustomEn = txt;
+        const validation = validateStage1NanoDigest(txt, verifiedClinicalFacts);
+        stage1Digest = validation.valid ? validation.sanitizedText : deterministicDigestEn;
+        stage1ValidatorStatus = validation.valid
+          ? "NANO_OUTPUT_VERIFIED"
+          : `NANO_CORRECTED_BY_FACT_GUARD (${validation.reason})`;
+        onDeviceCustomEn = stage1Digest;
       } else if (response.inferenceSource === InferenceSource.IN_CLOUD && txt) {
         onDeviceSource = "on_device_fallback";
         stage1SdkMode = `PREFER_ON_DEVICE → in_cloud (${rcState.geminiCloudModel})`;
@@ -1051,10 +1520,17 @@ export async function runHybridLiveReport(
           `On-Device Privacy Gate (Cloud Gemini ${rcState.geminiCloudModel})`,
           `온디바이스 보호 게이트 (클라우드 Gemini ${rcState.geminiCloudModel})`,
         ];
+        const validation = validateStage1NanoDigest(txt, verifiedClinicalFacts);
+        stage1Digest = validation.valid ? validation.sanitizedText : deterministicDigestEn;
+        stage1ValidatorStatus = validation.valid
+          ? "STAGE1_CLOUD_FALLBACK_VERIFIED"
+          : `STAGE1_CORRECTED_BY_FACT_GUARD (${validation.reason})`;
       }
     }
   } catch {
     onDeviceSource = "on_device_fallback";
+    stage1Digest = deterministicDigestEn;
+    stage1ValidatorStatus = "DETERMINISTIC_FACT_SHEET_ACTIVE";
   }
 
   let cloudSource: "in_cloud" | "hybrid_local_router" = "hybrid_local_router";
@@ -1086,6 +1562,8 @@ export async function runHybridLiveReport(
     onDeviceSource,
     routerEngine,
     remoteConfig: rcState,
+    stage1Digest,
+    stage1ValidatorStatus,
   });
 
   // Stage 2: Cloud Gemini Structured 4-Domain Report (`InferenceMode.ONLY_IN_CLOUD`)
@@ -1106,43 +1584,53 @@ export async function runHybridLiveReport(
           },
           behavioralCoachEn: {
             type: "string",
-            description: "100% English behavioral coaching analysis (ZERO Korean characters).",
+            description:
+              "100% English behavioral coaching analysis (2-3 dense clinical sentences, ZERO Hangul). MUST cite: (1) morning 11:05:40-11:06:00 KST snapshot rate-of-change (+3.70z EDA, +3.1z/min with -0.42z stillness) and B0 integral/Cumulative Stress, (2) 4-behavior differential contrast vs sensory seeking (+2.35z motion, +0.48z EDA), self-regulatory stereotypy, and goal-directed tantrum, and (3) personalized adapter parameters (T_eda, w_eda) capturing +2.94z vs population +1.78z<+2.00z miss with pre-transition intervention timing.",
           },
           behavioralCoachKo: {
             type: "string",
-            description: "반드시 100% 자연스러운 한국어 문장으로만 작성한 행동발달 코칭 분석 (영어 문장 혼입 금지).",
+            description:
+              "반드시 100% 자연스러운 한국어 문장(2~3문장, 영어 문장 혼입 절대 금지)으로 작성한 행동발달 코칭 분석. 필수 포함: (1) 오전 11:05:40-11:06:00 KST 변화율 스냅샷(정지 -0.42z 속 손목 EDA +3.70z, +3.1z/min 급등) 및 누적 스트레스 수치, (2) 무동작 자율신경 과부하 vs 감각추구(+2.35z 움직임, +0.48z EDA)/상동행동/떼쓰기 4대 행동 분별 수치, (3) 어댑터 보정 파라미터(T_i, w_i)를 통한 30초 선행 포착(+1.78z 미탐 → +2.94z) 및 전환 전 개입 타이밍.",
           },
           slpTeacherEn: {
             type: "string",
-            description: "100% English SLP & teacher refusal-exclusion and bottleneck analysis (ZERO Korean characters).",
+            description:
+              "100% English SLP & classroom teacher refusal-exclusion and 5-stage bottleneck analysis (2-3 sentences, ZERO Hangul). MUST cite Stage 1 Pre-Prompt EDA vs calibrated T_eda (explicit REFUSAL_RULED_OUT or PRE_OVERLOAD_DETECTED verdict), Stage 2 Alpha ERD listening confirmation, Stage 3 Frontal Theta z, Stage 4 Beta/Alpha & local EDA z, Stage 5 residual EDA z, and the case's exact target words and phoneme/coda.",
           },
           slpTeacherKo: {
             type: "string",
-            description: "반드시 100% 자연스러운 한국어 문장으로만 작성한 언어치료·교사용 거부 배제 및 병목 분석 (영어 문장 혼입 금지).",
+            description:
+              "반드시 100% 자연스러운 한국어 문장(2~3문장, 영어 문장 혼입 금지)으로 작성한 언어치료·교사용 시작 전 거부 배제 확증 및 5단계 병목 분석. 필수 포함: Stage ① 기저 EDA 대 보정 임계선 비교 판정(REFUSAL_RULED_OUT 또는 PRE_OVERLOAD_DETECTED), Stage ② 알파파 억제 청각 주의 확인, Stage ③ 전두 세타, Stage ④ 베타/알파 및 국소 EDA, Stage ⑤ 잔류 EDA 수치와 해당 케이스의 실제 목표 어휘·음소 병목.",
           },
           stairNextStepEn: {
             type: "string",
-            description: "100% English Stair i+1 classroom prescription (ZERO Korean characters).",
+            description:
+              "100% English Stair i+1 classroom prescription (2-3 sentences, ZERO Hangul). Forbid generic advice: MUST include the case's exact visual cards (e.g., [Box]/[Shelf], [Rabbit], [Playground], [Break Card]), target phoneme/coda isolation (/lf/, /r/, batchim N, liquid L), a verbatim step-by-step teacher script inside quotes (\"...\"), the mandatory 5-second post-turn recovery wait (EDA < T_eda), and the counter-productive prompt to avoid.",
           },
           stairNextStepKo: {
             type: "string",
-            description: "반드시 100% 자연스러운 한국어 문장으로만 작성한 발달 계단 Stair i+1 수업 처방 (영어 문장 혼입 금지).",
+            description:
+              "반드시 100% 자연스러운 한국어 문장(2~3문장, 영어 문장 혼입 금지)으로 작성한 발달 계단 Stair i+1 실전 수업 처방. 추상적 조언 금지: 해당 케이스의 실제 시각 카드([상자]/[선반], [놀이터], [휴식 카드] 등)와 목표 음소(/lf/, /r/, 종성 받침 ㄴ, 초성·연음 ㄹ 등), 교사가 교실에서 즉시 읽을 수 있는 큰따옴표 대사(\"...\"), 발화 후 5초 회복 대기 규칙(EDA < T_eda), 피해야 할 역효과 지시를 구체적으로 명시.",
           },
           parentHomeEn: {
             type: "string",
-            description: "100% English home & caregiver sleep/condition guide (ZERO Korean characters).",
+            description:
+              "100% English warm caregiver guide (3-4 sentences, ZERO Hangul). STRICTLY FORBID neurophysiological jargon ('Theta', 'Theta ERS', 'Alpha ERD', 'RMSSD', 'Beta/Alpha', 'EEG'). Explain in warm, everyday parent language: (1) how today's sleep/fatigue/noise affected the child's daily energy tank and why the parent's morning note helped the teacher avoid misreading effort as misbehavior, (2) tonight's 1-step visual card & 5-second calm pause interaction tip at home, and (3) tomorrow morning's 3 observation checkpoints (sleep hours, cleanup stillness vs active movement, arrival energy).",
           },
           parentHomeKo: {
             type: "string",
-            description: "반드시 100% 자연스러운 한국어 문장으로만 작성한 가정·부모 연계 가이드 (영어 문장 혼입 금지).",
+            description:
+              "반드시 100% 자연스러운 한국어 문장(3~4문장, 영어 문장 혼입 금지)으로 작성한 가정·부모 연계 가이드. 주의: 'Theta ERS', 'Alpha ERD', 'RMSSD', '세타', '알파파', '베타/알파' 같은 신경생리 전문 용어 사용을 절대 금지합니다. 따뜻하고 이해하기 쉬운 일상 언어로 (1) 당일 수면·피로·소음이 아이의 하루 긴장 에너지에 미친 영향과 부모의 아침 기록이 교실의 오해를 막아준 점, (2) 오늘 저녁 가정에서 시각 카드 한 장씩과 5초 기다림으로 상호작용하는 팁, (3) 내일 아침 등원 전 관찰 포인트 3가지(야간 수면 시간, 정리 전환 시 조용한 굳음 vs 활발한 움직임, 등원 컨디션)를 안내하세요.",
           },
           researcherCausalEn: {
             type: "string",
-            description: "100% English E01-E05 causal synthesis and adapter deviation note (ZERO Korean characters).",
+            description:
+              "100% English rigorous academic causal synthesis (3 sentences, ZERO Hangul). MUST cite: (1) E01/E05 literature counter-example explaining why 60s Polar H10 RMSSD (-7.50z) is held as Context-Only (w=0.65x, solo alarm excluded) while fusing E03 wrist EDA slope (+3.70z, +3.1z/min) and E04 cortical load (Macro-F1 48.8% -> 96.0%, 10/10 speech cases), (2) the active case's 5-stage biometric z-vector signature, and (3) the Candidate Phenotype-D sub-cluster bifurcation hypothesis.",
           },
           researcherCausalKo: {
             type: "string",
-            description: "반드시 100% 자연스러운 한국어 문장으로만 작성한 E01-E05 인과 합성 및 어댑터 편차 분석 (영어 문장 혼입 금지).",
+            description:
+              "반드시 100% 자연스러운 한국어 학술 문장(3문장, 영어 문장 혼입 금지)으로 작성한 발달·AI 연구단 인과 합성 분석. 필수 포함: (1) E01/E05 논문 반례(행동 직전 RMSSD 역설적 상승 및 60초 초단기 HRV 분산 한계)에 따른 H10 RMSSD(-7.50z) 단독 경보 배제 및 Context-Only(w=0.65x) 고정 근거와 E03·E04 결합 성과(Macro-F1 48.8%→96.0%, 음성 10/10 분리), (2) 현재 케이스의 5단계 생체 시그니처 수치, (3) 구문 작업기억과 어말 조음 부하가 비선형 중첩되는 Candidate Phenotype-D 하위 군집 분리 가설.",
           },
         },
         required: [
@@ -1173,13 +1661,18 @@ export async function runHybridLiveReport(
       });
 
       const prompt = [
-        "You are the SynapBridge Life 4-Domain Hybrid AI Clinical & Educational Decision Router.",
-        "Analyze ONLY the de-identified Step 1-3 SanitizedContextPacket below (no raw audio or free text is included).",
+        "You are the SynapBridge Life 4-Domain Hybrid AI Clinical & Educational Decision Router (Stage 2 Cloud Gemini).",
+        "Synthesize the Stage 1 On-Device Validated Clinical Digest and the pre-verified facts below into 4 domain-specialized reports.",
         "STRICT LANGUAGE PURITY RULE:",
-        "- Every *En field MUST be written 100% in natural English (ZERO Korean/Hangul characters).",
-        "- Every *Ko field MUST be written 100% in natural Korean (한국어 문장으로만 작성하고 영어 문장을 절대 섞지 마세요).",
-        `Active Case: ${basePacket.caseProfileId} (${basePacket.bottleneckArchetype}), Cumulative Stress: ${basePacket.cumulativeStressLoad.score0to100}->${basePacket.cumulativeStressLoad.postTurnScore0to100}/100, Calibrated EDA T=+${basePacket.morningCalibration.edaThresholdZ}z (w=${basePacket.morningCalibration.edaWeight}x).`,
-        "Packet: " + JSON.stringify(basePacket),
+        "- Every *En field MUST be 100% natural English (ZERO Korean/Hangul characters).",
+        "- Every *Ko field MUST be 100% natural Korean (한국어 문장으로만 작성하고 영어 문장을 절대 섞지 마세요).",
+        "MANDATORY DOMAIN CONSTRAINTS (NO GENERIC AI CLICHES):",
+        `1. Behavioral Coach (behavioralCoachEn/Ko): Cite morning 11:05:40-11:06:00 KST Watch EDA slope +3.70z (+3.1z/min) with -0.42z stillness, 4-behavior differential metrics (vs sensory seeking +2.35z motion/+0.48z EDA, self-regulatory stereotypy, tantrum), personalized adapter parameters (EDA T_i=+${basePacket.morningCalibration.edaThresholdZ}z, w_i=${basePacket.morningCalibration.edaWeight}x capturing +2.94z vs base +1.78z<+2.00z miss), and pre-transition intervention timing.`,
+        `2. SLP & Classroom Teacher (slpTeacherEn/Ko & stairNextStepEn/Ko): Cite Stage 1 Verdict=${verifiedClinicalFacts.refusalAndAttentionCheck.verdict} (${verifiedClinicalFacts.refusalAndAttentionCheck.comparisonFact}), Stage 2 Alpha ERD (${verifiedClinicalFacts.refusalAndAttentionCheck.stage2AlphaErdZ}z), Stage 3 Theta (+${verifiedClinicalFacts.isolatedBottleneck.stage3SyntaxWorkingMemoryThetaZ}z), Stage 4 Beta/Alpha (+${verifiedClinicalFacts.isolatedBottleneck.stage4ArticulationBetaAlphaZ}z, local EDA +${spec.localEdaPeakZ}z), and Stage 5 residual EDA (+${verifiedClinicalFacts.isolatedBottleneck.stage5PostUtteranceResidualEdaZ}z). In stairNextStepEn/Ko, MUST include exact cards (EN: ${spec.cardsEn} / KO: ${spec.cardsKo}), target phoneme (EN: ${spec.phonemeEn} / KO: ${spec.phonemeKo}), verbatim teacher script in quotes (EN: ${spec.scriptEn} / KO: ${spec.scriptKo}), 5-second post-turn recovery wait (EDA < +${basePacket.morningCalibration.edaThresholdZ}z), and pitfall to avoid (EN: ${spec.avoidEn} / KO: ${spec.avoidKo}).`,
+        "3. Home & Parent Guide (parentHomeEn/Ko): STRICTLY FORBID neurophysiological jargon (NEVER write 'Theta', 'Theta ERS', 'Alpha ERD', 'RMSSD', 'Beta/Alpha', 'EEG', '세타', '알파파', '베타/알파', 'RMSSD'). Use warm, everyday caregiver language covering today's sleep/condition impact on the child's energy tank, tonight's 1-step visual card + 5-second pause tip at home, and tomorrow morning's 3 observation checkpoints.",
+        `4. Clinical & AI Research (researcherCausalEn/Ko): Cite E01/E05 counter-example holding 60s H10 RMSSD (-7.50z) as Context-Only (w=${basePacket.morningCalibration.rmssdWeight}x) alongside E03/E04 (Macro-F1 48.8%->96.0%, 10/10 speech cases), the 5-stage case biometric z-vector signature, and the Candidate Phenotype-D dual-load sub-cluster hypothesis.`,
+        `Stage 1 On-Device Digest (${stage1ValidatorStatus}): ${stage1Digest}`,
+        "VerifiedClinicalFacts: " + JSON.stringify(verifiedClinicalFacts),
       ].join("\n");
 
       const { response } = await cloudModel.generateContent(prompt);
@@ -1210,6 +1703,8 @@ export async function runHybridLiveReport(
     routerEngine,
     firestoreSync,
     remoteConfig: rcState,
+    stage1Digest,
+    stage1ValidatorStatus,
   });
 
   const domainReports = buildDomainSpecializedReports(hybrid, liveOverrides);
@@ -1256,8 +1751,8 @@ export async function runHybridLiveReport(
     contextPacket,
     onDeviceGateNote: [
       onDeviceCustomEn ??
-        `Stage 1 (${stage1SdkModeLabel[0]}) & Stage 2 (${stage2SdkModeLabel[0]}): Raw 1Hz waveforms, audio WAV, and free-text notes are stripped on-device. Case ${hybrid.activeCaseId} context packet routed with EDA T = +${carry.edaThreshold.toFixed(2)} z (w = ${carry.edaWeight.toFixed(2)}x).`,
-      `1단계(${stage1SdkModeLabel[1]}) & 2단계(${stage2SdkModeLabel[1]}): 1Hz 원시 생체신호·음성 WAV·자유 메모는 기기 내부에서 비식별 차단되고, 케이스 ${hybrid.activeCaseId}의 핵심 맥락 패킷(EDA 임계치 T = +${carry.edaThreshold.toFixed(2)} z, 가중치 w = ${carry.edaWeight.toFixed(2)}x)만 4대 분야별 리포트로 전달되었습니다.`,
+        `Stage 1 (${stage1SdkModeLabel[0]}) & Stage 2 (${stage2SdkModeLabel[0]}): ${stage1Digest}`,
+      `1단계(${stage1SdkModeLabel[1]} · 검증=${stage1ValidatorStatus}) & 2단계(${stage2SdkModeLabel[1]}): 1Hz 원시 생체신호·음성 WAV·자유 메모는 기기 내부에서 비식별 차단되고, 확정 임상 팩트 블록(케이스 ${hybrid.activeCaseId}, 판정 ${verifiedClinicalFacts.refusalAndAttentionCheck.verdict}, 보정 임계치 EDA T = +${carry.edaThreshold.toFixed(2)} z, 가중치 w = ${carry.edaWeight.toFixed(2)}x)만 4대 분야별 리포트로 전달되었습니다.`,
     ],
     routedArchetype,
     routedArchetypeLabel,
@@ -1304,7 +1799,10 @@ export interface GeminiConsultationResult {
 
 /**
  * Contextual Gemini Follow-up Consultation (`PREFER_ON_DEVICE` -> `gemini-3.5-flash-lite` auto-fallback)
- * Injects ONLY the de-identified Step 1–3 `SanitizedContextPacket` and responds 100% in the selected UI language.
+ * Enforces a strict 3-part actionable coaching structure (3–4 sentences, ~280–450 chars):
+ * ① 1 sentence citing the active case's core biometric & speech bottleneck metrics ->
+ * ② 1–2 sentences providing an immediately usable verbatim script ("...") & visual card protocol ->
+ * ③ 1 sentence specifying the counter-productive instruction to avoid to prevent meltdown escalation.
  */
 export async function runContextualGeminiConsultation(
   hybrid: HybridCalibrationState,
@@ -1318,29 +1816,31 @@ export async function runContextualGeminiConsultation(
   const cs = profile.cumulativeStress;
   const st5 = packet.afternoonVerification.fiveStageCaseTrajectory;
   const rcState = getRemoteConfigState();
-  const domainReports = buildDomainSpecializedReports(hybrid);
+  const spec = CASE_TARGET_SPECS[hybrid.activeCaseId] ?? CASE_TARGET_SPECS["EN-05"];
+  const facts = packet.verifiedClinicalFacts;
 
   const injectedContextSummary: [string, string] = [
-    `Injected Step 1–3 Context: Case ${packet.caseProfileId} (${packet.bottleneckArchetype}) · CumStress ${cs.score0to100}→${cs.postTurnScore0to100}/100 · Adapter EDA T=+${packet.morningCalibration.edaThresholdZ.toFixed(2)}z (w=${packet.morningCalibration.edaWeight.toFixed(2)}x) · Stage ① +${st5.stage1PrePromptEdaZ.toFixed(2)}z / ③ θ +${st5.stage3SilenceThetaZ.toFixed(2)}z / ④ β/α +${st5.stage4UtteranceBetaAlphaZ.toFixed(2)}z / ⑤ +${st5.stage5ResidualEdaZ.toFixed(2)}z`,
-    `주입된 Step 1~3 비식별 맥락: 케이스 ${packet.caseProfileId} (${profile.metadata.archetypeBadge[1]}) · 누적 스트레스 ${cs.score0to100}→${cs.postTurnScore0to100}/100 · 보정 임계치 EDA T=+${packet.morningCalibration.edaThresholdZ.toFixed(2)}z (가중치 ${packet.morningCalibration.edaWeight.toFixed(2)}x) · Stage ① +${st5.stage1PrePromptEdaZ.toFixed(2)}z / ③ 세타 +${st5.stage3SilenceThetaZ.toFixed(2)}z / ④ 베타/알파 +${st5.stage4UtteranceBetaAlphaZ.toFixed(2)}z / ⑤ 잔류 +${st5.stage5ResidualEdaZ.toFixed(2)}z`,
+    `Injected Step 1–3 Context: Case ${packet.caseProfileId} (${packet.bottleneckArchetype}) · CumStress ${cs.score0to100}→${cs.postTurnScore0to100}/100 · Adapter EDA T=+${packet.morningCalibration.edaThresholdZ.toFixed(2)}z (w=${packet.morningCalibration.edaWeight.toFixed(2)}x) · Stage ① +${st5.stage1PrePromptEdaZ.toFixed(2)}z (${facts.refusalAndAttentionCheck.verdict}) / ③ θ +${st5.stage3SilenceThetaZ.toFixed(2)}z / ④ β/α +${st5.stage4UtteranceBetaAlphaZ.toFixed(2)}z / ⑤ +${st5.stage5ResidualEdaZ.toFixed(2)}z`,
+    `주입된 Step 1~3 비식별 맥락: 케이스 ${packet.caseProfileId} (${profile.metadata.archetypeBadge[1]}) · 누적 스트레스 ${cs.score0to100}→${cs.postTurnScore0to100}/100 · 보정 임계치 EDA T=+${packet.morningCalibration.edaThresholdZ.toFixed(2)}z (가중치 ${packet.morningCalibration.edaWeight.toFixed(2)}x) · Stage ① +${st5.stage1PrePromptEdaZ.toFixed(2)}z (${facts.refusalAndAttentionCheck.verdict}) / ③ 세타 +${st5.stage3SilenceThetaZ.toFixed(2)}z / ④ 베타/알파 +${st5.stage4UtteranceBetaAlphaZ.toFixed(2)}z / ⑤ 잔류 +${st5.stage5ResidualEdaZ.toFixed(2)}z`,
   ];
 
+  // 3-Part Actionable Coaching Fallbacks (3–4 sentences, ~300–430 chars each: ① Metric evidence -> ② Verbatim script & card protocol -> ③ Pitfall to avoid)
   const fallbackByDomain: Record<ReportDomainId, [string, string]> = {
     behavioral_coach: [
-      `[Behavioral Coaching Synthesis · Case ${packet.caseProfileId}] Based on Cumulative Stress ${cs.score0to100}→${cs.postTurnScore0to100}/100 (∫${cs.netAccumulatedZMin} z·min above B₀) and the morning 11:05:40 snapshot (+3.70 z EDA slope with -0.42 z stillness), this behavior is autonomic transition overload rather than sensory seeking or willful tantrum. Keep Watch EDA below T = +${packet.morningCalibration.edaThresholdZ.toFixed(2)} z before any multi-step demand and use a 3-minute quiet break card when residual load exceeds +1.60 z.`,
-      `[행동발달 코칭 상담 결과 · 케이스 ${packet.caseProfileId}] 현재 누적 스트레스 부하 ${cs.score0to100}→${cs.postTurnScore0to100}/100(기저 B₀ 대비 ∫${cs.netAccumulatedZMin} z·min)와 오전 11:05:40 미검출 스냅샷(정지 상태 -0.42 z 속 EDA 기울기 +3.70 z 급등)을 종합하면, 이 반응은 감각추구나 고의적 떼쓰기가 아닌 자율신경 전환 과부하입니다. 다단계 지시 전 손목 EDA가 보정 임계선(T = +${packet.morningCalibration.edaThresholdZ.toFixed(2)} z) 아래인지 확인하고, 발화 후 잔류 부하(+${st5.stage5ResidualEdaZ.toFixed(2)} z)가 높을 때는 즉시 3분 감각 휴식 카드로 각성을 낮춰 주세요.`,
+      `In Case ${packet.caseProfileId}, Cumulative Stress rose from ${cs.score0to100} to ${cs.postTurnScore0to100}/100 (B₀ integral ∫${cs.netAccumulatedZMin} z·min) with morning 11:05:40 Watch EDA surging at +3.70 z (+3.1 z/min) under -0.42 z stillness, confirming autonomic overload above calibrated T_i = +${packet.morningCalibration.edaThresholdZ.toFixed(2)} z rather than sensory seeking (+2.35 z motion). Before tomorrow's transition, present ${spec.cardsEn} and say: "One step at a time—let's check the first card and breathe for 5 seconds." ${spec.avoidEn}`,
+      `케이스 ${packet.caseProfileId}에서 누적 스트레스가 ${cs.score0to100}→${cs.postTurnScore0to100}/100(B₀ 적분 ∫${cs.netAccumulatedZMin} z·min)로 상승했고 오전 11:05:40 정지 상태(-0.42 z) 속 손목 EDA가 +3.70 z(+3.1 z/min) 급등해 보정 임계선(T_i = +${packet.morningCalibration.edaThresholdZ.toFixed(2)} z)을 넘었으므로 감각추구(+2.35 z 움직임)가 아닌 자율신경 과부하입니다. 내일 전환 시에는 ${spec.cardsKo}를 먼저 보여주며 "한 번에 한 장씩만 보자, 첫 카드를 마치고 5초 동안 숨을 고르자"라고 안내하세요. ${spec.avoidKo}`,
     ],
     slp_teacher: [
-      `[SLP & Classroom Consultation · Case ${packet.caseProfileId}] ${domainReports.slpTeacher.refusalExclusionProof[0]} ${domainReports.slpTeacher.bottleneckBreakdown[0]} Apply Stair i+1: split 2-clause instructions onto [Box] → [Shelf] visual cards, pause 5 seconds for residual EDA (+${st5.stage5ResidualEdaZ.toFixed(2)} z) to drop below +${packet.morningCalibration.edaThresholdZ.toFixed(2)} z, and isolate phoneme/coda articulation drills into 1-word play.`,
-      `[언어치료·교실 수업 상담 결과 · 케이스 ${packet.caseProfileId}] ${domainReports.slpTeacher.refusalExclusionProof[1]} ${domainReports.slpTeacher.bottleneckBreakdown[1]} 내일 수업에서는 발달 계단 Stair i+1을 적용해 [상자] → [선반] 시각 카드로 2절 지시를 1단계씩 분절하고, 발화 후 5초간 잔류 EDA(+${st5.stage5ResidualEdaZ.toFixed(2)} z)가 보정 임계선(+${packet.morningCalibration.edaThresholdZ.toFixed(2)} z) 아래로 내려간 뒤 다음 과제를 제시하세요. 받침·유음 조음 연습은 단일 어휘 놀이로 완전히 분리해야 멜트다운 전이를 막을 수 있습니다.`,
+      `In Case ${packet.caseProfileId}, Stage ① Pre-Prompt EDA (+${st5.stage1PrePromptEdaZ.toFixed(2)} z vs T = +${packet.morningCalibration.edaThresholdZ.toFixed(2)} z → ${facts.refusalAndAttentionCheck.verdict}) and Stage ③ Frontal Theta (+${st5.stage3SilenceThetaZ.toFixed(2)} z) with Stage ④ Beta/Alpha (+${st5.stage4UtteranceBetaAlphaZ.toFixed(2)} z) and Stage ⑤ Residual EDA (+${st5.stage5ResidualEdaZ.toFixed(2)} z) isolate the bottleneck to ${spec.phonemeEn}. Tomorrow in class, use ${spec.cardsEn} with this script: ${spec.scriptEn} ${spec.avoidEn}`,
+      `케이스 ${packet.caseProfileId}는 Stage ① 기저 EDA(+${st5.stage1PrePromptEdaZ.toFixed(2)} z vs 임계선 T = +${packet.morningCalibration.edaThresholdZ.toFixed(2)} z → ${facts.refusalAndAttentionCheck.verdict})와 Stage ③ 전두 세타(+${st5.stage3SilenceThetaZ.toFixed(2)} z), Stage ④ 베타/알파(+${st5.stage4UtteranceBetaAlphaZ.toFixed(2)} z), Stage ⑤ 잔류 EDA(+${st5.stage5ResidualEdaZ.toFixed(2)} z)를 통해 병목이 ${spec.phonemeKo}에 있음이 확증됩니다. 내일 수업에서는 ${spec.cardsKo}를 준비해 ${spec.scriptKo} ${spec.avoidKo}`,
     ],
     parent_home: [
-      `[Home & Parent Consultation · Case ${packet.caseProfileId}] ${domainReports.parentHome.sleepAndConditionImpact[0]} Tonight, use single-step visual cues and avoid repeating 2-part questions when your child pauses. Tomorrow morning, log sleep duration (<6h vs 8h) and transition stillness vs active movement so the classroom threshold stays calibrated.`,
-      `[가정·부모 연계 상담 결과 · 케이스 ${packet.caseProfileId}] ${domainReports.parentHome.sleepAndConditionImpact[1]} 오늘 가정에서는 저녁 정리 시간에 두 가지 지시를 한꺼번에 말하지 말고 한 단계씩 시각 단서와 함께 제시해 주세요. 내일 아침 등원 전에는 야간 수면 시간(6시간 미만 여부)과 정리 바구니 제시 시 정지 긴장 여부를 라벨링해 주시면 교실 임계선이 정교하게 자동 보정됩니다.`,
+      `Today your child’s daily energy tank climbed from ${cs.score0to100} to ${cs.postTurnScore0to100}/100 under a sensitive comfort limit (T = +${packet.morningCalibration.edaThresholdZ.toFixed(2)} z), showing that their pause on ${spec.cardsEn} came from working hard rather than stubbornness. Tonight and tomorrow at home, show one card from ${spec.cardsEn} at a time, say "Let's do just this first card together," and wait 5 calm seconds before the next step. Avoid giving two instructions at once or asking your child to repeat tricky sounds right away so evening fatigue never turns into a meltdown.`,
+      `오늘 아이의 하루 피로·긴장 에너지가 ${cs.score0to100}에서 ${cs.postTurnScore0to100}/100까지 차올라 평소보다 예민해진 상태(유효 임계선 T = +${packet.morningCalibration.edaThresholdZ.toFixed(2)} z)였으며, 멈칫거림은 고집이 아니라 ${spec.cardsKo} 과제를 열심히 해내려는 노력이었습니다. 오늘 저녁과 내일 가정에서는 ${spec.cardsKo}를 한 번에 한 장씩만 보여주며 "먼저 이 카드 하나만 천천히 해 보자"라고 말한 뒤 5초간 편안하게 기다려 주세요. 두 가지 지시를 한꺼번에 말하거나 발음을 즉시 다시 해보라고 재촉하면 누적된 피로가 멜트다운으로 번질 수 있으니 피해야 합니다.`,
     ],
     clinical_researcher: [
-      `[Clinical & Phenotype Research Consultation · Case ${packet.caseProfileId}] ${domainReports.clinicalResearcher.multiPaperCausalSynthesis[0]} ${domainReports.clinicalResearcher.adapterDeviationReceipt[0]} ${domainReports.clinicalResearcher.submodelRoutingNote[0]}`,
-      `[발달·AI 연구단 상담 결과 · 케이스 ${packet.caseProfileId}] ${domainReports.clinicalResearcher.multiPaperCausalSynthesis[1]} ${domainReports.clinicalResearcher.adapterDeviationReceipt[1]} ${domainReports.clinicalResearcher.submodelRoutingNote[1]}`,
+      `Case ${packet.caseProfileId} exhibits a 5-stage z-signature (Stage ① EDA +${st5.stage1PrePromptEdaZ.toFixed(2)}z vs T=+${packet.morningCalibration.edaThresholdZ.toFixed(2)}z [${facts.refusalAndAttentionCheck.verdict}], Stage ② Alpha ERD ${st5.stage2AlphaErdZ.toFixed(2)}z, Stage ③ Theta +${st5.stage3SilenceThetaZ.toFixed(2)}z, Stage ④ Beta/Alpha +${st5.stage4UtteranceBetaAlphaZ.toFixed(2)}z, Stage ⑤ Residual EDA +${st5.stage5ResidualEdaZ.toFixed(2)}z, CumStress ${cs.score0to100}→${cs.postTurnScore0to100}/100) while 60s H10 RMSSD (-7.50z) is held Context-Only (w=${packet.morningCalibration.rmssdWeight.toFixed(2)}x per E01/E05). In tomorrow's protocol, decouple syntactic load from phonological motor load using ${spec.cardsEn}: ${spec.scriptEn} ${spec.avoidEn}`,
+      `케이스 ${packet.caseProfileId}는 E01/E05 반례에 따라 60초 H10 RMSSD(-7.50z)를 보조 맥락(w=${packet.morningCalibration.rmssdWeight.toFixed(2)}x)으로 고정한 상태에서 Stage ① 기저 EDA +${st5.stage1PrePromptEdaZ.toFixed(2)}z(vs T=+${packet.morningCalibration.edaThresholdZ.toFixed(2)}z, ${facts.refusalAndAttentionCheck.verdict}), Stage ③ 세타 +${st5.stage3SilenceThetaZ.toFixed(2)}z, Stage ④ 베타/알파 +${st5.stage4UtteranceBetaAlphaZ.toFixed(2)}z, Stage ⑤ 잔류 EDA +${st5.stage5ResidualEdaZ.toFixed(2)}z(누적 부하 ${cs.score0to100}→${cs.postTurnScore0to100}/100)의 Candidate Phenotype-D 시그니처를 보입니다. 내일 중재 프로토콜에서는 ${spec.cardsKo}로 구문과 조음을 분리하여 ${spec.scriptKo} ${spec.avoidKo}`,
     ],
   };
 
@@ -1360,11 +1860,13 @@ export async function runContextualGeminiConsultation(
         properties: {
           answerEn: {
             type: "string",
-            description: "2-3 concise sentences written 100% in natural English (ZERO Korean/Hangul characters).",
+            description:
+              "100% natural English (ZERO Korean characters), 3-4 sentences (~280-450 characters with spaces) strictly following the 3-part structure: (1) Sentence 1 cites the active case's core biometric & speech bottleneck metrics, (2) Sentence 2-3 provides a concrete verbatim classroom/home script in quotes (\"...\") and visual card protocol with 5s recovery wait, (3) Final sentence specifies the exact counter-productive instruction to avoid so cumulative stress does not escalate into a meltdown.",
           },
           answerKo: {
             type: "string",
-            description: "반드시 100% 자연스러운 한국어 문장(2~3문장)으로만 작성한 전문 상담 응답 (영어 문장 혼입 절대 금지).",
+            description:
+              "반드시 100% 자연스러운 한국어(영어 문장 혼입 절대 금지), 3~4문장(공백 포함 280~450자 내외)의 3단 실전 코칭 구조: (1) 첫 문장: 현재 케이스의 핵심 생체·음성 병목 수치 1문장 인용, (2) 둘째~셋째 문장: 내일 교실/가정에서 바로 읽고 쓸 수 있는 큰따옴표 대사(\"...\")와 시각 카드·5초 회복 대기 프로토콜 제시, (3) 마지막 문장: 누적 스트레스가 멜트다운으로 번지지 않도록 반드시 피해야 할 역효과 지시 1문장 명시.",
           },
         },
         required: ["answerEn", "answerKo"],
@@ -1381,32 +1883,45 @@ export async function runContextualGeminiConsultation(
           },
         },
       });
+      const parentJargonRule =
+        domain === "parent_home"
+          ? "CRITICAL FOR parent_home DOMAIN: NEVER use neurophysiological jargon ('Theta', 'Theta ERS', 'Alpha ERD', 'RMSSD', 'Beta/Alpha', '세타', '알파파', '베타/알파', 'RMSSD'); use warm everyday caregiver terms ('daily energy tank', 'comfort threshold', 'two-step memory load', '5-second calm pause')."
+          : "Cite the exact Stage 1-5 z-scores, Cumulative Stress score, and calibrated EDA threshold T.";
       const prompt = [
-        `You are the SynapBridge Life specialist consultant for domain: ${domain}.`,
-        "Answer the user's question using ONLY the de-identified Step 1-3 SanitizedContextPacket below.",
-        `Active UI Language: ${locale === "ko" ? "Korean (한국어 100% 필수)" : "English (100% English required)"}.`,
-        "STRICT LANGUAGE PURITY:",
-        "- answerEn: 2-3 concise sentences written 100% in English (zero Korean characters).",
-        "- answerKo: 2-3 concise sentences written 100% in natural Korean (한국어로만 작성하고 영어 문장을 절대 섞지 마세요).",
+        `You are the SynapBridge Life field coaching consultant for domain: ${domain} (Active Case: ${packet.caseProfileId}).`,
+        "Answer the user's question using ONLY the verified clinical facts and case target specification below.",
+        `Active UI Language: ${locale === "ko" ? "Korean (100% 한국어 필수, 영어 문장 혼입 절대 금지)" : "English (100% English required, ZERO Hangul)"}.`,
+        "MANDATORY 3-PART COACHING STRUCTURE (3-4 sentences total, ~280-450 characters including spaces):",
+        `① Sentence 1 (Biometric & Speech Bottleneck Evidence): Cite Case ${packet.caseProfileId}'s core metrics (CumStress ${cs.score0to100}->${cs.postTurnScore0to100}/100, calibrated EDA T=+${packet.morningCalibration.edaThresholdZ.toFixed(2)}z, Verdict=${facts.refusalAndAttentionCheck.verdict}, Stage 1 +${st5.stage1PrePromptEdaZ.toFixed(2)}z / Stage 3 +${st5.stage3SilenceThetaZ.toFixed(2)}z / Stage 4 +${st5.stage4UtteranceBetaAlphaZ.toFixed(2)}z / Stage 5 +${st5.stage5ResidualEdaZ.toFixed(2)}z). ${parentJargonRule}`,
+        `② Sentence 2-3 (Verbatim Script & Visual Card Protocol): Give an immediately actionable script in quotes ("...") and visual card protocol (EN cards: ${spec.cardsEn}, EN script: ${spec.scriptEn} | KO cards: ${spec.cardsKo}, KO script: ${spec.scriptKo}) with a 5-second post-turn recovery wait.`,
+        `③ Final Sentence (Counter-Productive Action to Avoid): Explicitly state the exact counter-productive prompt or correction to avoid so cumulative stress does not escalate into a meltdown (EN: ${spec.avoidEn} | KO: ${spec.avoidKo}).`,
         `User Question: ${userQuestion}`,
-        "Context Packet: " + JSON.stringify(packet),
+        `Stage 1 Digest: ${packet.stage1Digest}`,
+        "VerifiedClinicalFacts: " + JSON.stringify(facts),
       ].join("\n");
       const { response } = await consultModel.generateContent(prompt);
       const parsed = JSON.parse(response.text());
       if (parsed) {
         if (
           typeof parsed.answerEn === "string" &&
-          parsed.answerEn.trim().length > 10 &&
+          parsed.answerEn.trim().length >= 80 &&
           !/[가-힣]/.test(parsed.answerEn)
         ) {
-          answerEn = parsed.answerEn.trim();
+          answerEn =
+            domain === "parent_home"
+              ? cleanParentCaregiverText(parsed.answerEn, fallbackByDomain.parent_home[0], "en")
+              : parsed.answerEn.trim();
         }
         if (
           typeof parsed.answerKo === "string" &&
-          parsed.answerKo.trim().length > 10 &&
-          /[가-힣]/.test(parsed.answerKo)
+          parsed.answerKo.trim().length >= 70 &&
+          /[가-힣]/.test(parsed.answerKo) &&
+          !/Based on Cumulative Stress|Pre-prompt baseline|In Case EN-|In Case KO-/.test(parsed.answerKo)
         ) {
-          answerKo = parsed.answerKo.trim();
+          answerKo =
+            domain === "parent_home"
+              ? cleanParentCaregiverText(parsed.answerKo, fallbackByDomain.parent_home[1], "ko")
+              : parsed.answerKo.trim();
         }
         source = response.inferenceSource === InferenceSource.ON_DEVICE ? "on_device" : "in_cloud";
         sourceBadge =
