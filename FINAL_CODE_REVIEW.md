@@ -1,9 +1,11 @@
 # SynapBridge Life · 최종 코드리뷰 및 오픈소스 릴리스 감사 보고서 (`FINAL_CODE_REVIEW.md`)
 
 - **감사 일시:** 2026-11-29 KST
-- **최종 릴리스:** `Release c534bedc1d286dcf` (`--expires 30d` · 만료일 `2026-12-29T02:19:14Z`)
+- **최종 동결 릴리스 (`HEAD`):** **`Release 30433d7b1b511ee4`** (`--expires 30d` · 만료일 `2026-12-29T07:49:48Z`)
 - **라이브 URL:** https://signal-replay-demo--synap-review-261126-a-mxr6xvvv.web.app/?ui=en (영문) / https://signal-replay-demo--synap-review-261126-a-mxr6xvvv.web.app/?ui=ko (국문)
-- **번들 무결성 해시 (`monitorSha256`):** `26835218bf6e55e8428b22827fbd3445b9d6a408b0ad17502efe352aa43ddb31`
+- **현재 라이브 호스팅 번들 무결성 해시 (`monitorSha256` / `aiHash`):** `48d9aca4562f6c68767e3b8b102f33c5d2cc461a60c92660eb20b807418eabb0` / `e815ac0e397a9c0ce9ff7d3d56d0dcfb58c2ad75062200857a9a624aef0dabf3` ([`evidence/live-cloud-30433d7b.json`](evidence/live-cloud-30433d7b.json))
+- **현재 저장소 자립형 오프라인 번들 해시 ([`SynapBridge.html`](SynapBridge.html)):** **`f5c2533d95024486d2249d8a5327593ed02fac3b7e259658e73ad2d801e558de`** ([`evidence/monitor-e2e.json`](evidence/monitor-e2e.json) `"build"` 필드와 **100% 일치**)
+- **버전 계보 메모:** 직전 6대 버그 픽스 릴리스(`Release c534bedc1d286dcf`, `monitorSha256: 26835218bf6e55e8428b22827fbd3445b9d6a408b0ad17502efe352aa43ddb31`, `SynapBridge.html`: `c31e7382ef108b7a49eb694c0dc3ef5ff8e30c669a9c463e389859312c42bd8e`) 위에 Stage 1 `verifiedClinicalFacts` 환각 방지 가드 및 Stage 2 4대 영역/3단 상담 프롬프트 세밀화(`commit 839fa02`)가 반영되어 현재 `Release 30433d7b1b511ee4` 및 `SynapBridge.html`(`f5c2533d...`)로 최종 동결되었습니다. AI 실행 경로별 검증 범위((A) 2026-11-22/23 Chrome 157 내장 Gemini Nano `on_device` 기록, (B) 헤드리스 Chromium `verify-monitor.mjs` 결정론적 폴백 E2E, (C) 라이브 Cloud Gemini `gemini-3.5-flash-lite` 실호출)는 [`hosting/VERIFICATION.md`](hosting/VERIFICATION.md)에 분리 명세되어 있습니다.
 
 ---
 

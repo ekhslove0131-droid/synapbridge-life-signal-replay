@@ -12,7 +12,7 @@
 
 파생변수의 기준은 앞선 합성 구간 31개의 중앙값이며 척도는 1.4826 × MAD다. 구간들은 겹치며 척도가 0이면 z값을 보류한다. 피부전도 기울기 자체(µS/s)와 화면에서 그 값이 변해가는 표준화 기울기(z/min)는 단위와 의미가 다르다. +2.0 z는 화면 검토선이다. 입력 파형 품질과 화면 추세의 유효 표본 75% 기준도 구별한다. 행동 발생 확률은 산출하지 않는다.
 
-[승인 레퍼런스](wearable-monitor-concept-v1.png) · [프로젝트 원본 논문 근거표](src/data/research.ts) · [합성 데이터 생성기](tools/build-research-fixture.py) · [모니터 열기](SynapBridge.html) · [E2E 실행 기록](evidence/monitor-e2e.json)
+[승인 레퍼런스](wearable-monitor-concept-v1.png) · [프로젝트 원본 논문 근거표](src/data/research.ts) · [합성 데이터 생성기](tools/build-research-fixture.py) · [모니터 열기](SynapBridge.html) (`SHA-256: f5c2533d95024486d2249d8a5327593ed02fac3b7e259658e73ad2d801e558de`) · [제출판 헤드리스 E2E 실행 기록 (결정론적 폴백·12 뷰포트 검증)](evidence/monitor-e2e.json) (`build: f5c2533d95024486d2249d8a5327593ed02fac3b7e259658e73ad2d801e558de`) · [제출판 라이브 클라우드 실호출 기록](evidence/live-cloud-30433d7b.json) (`Release 30433d7b1b511ee4`, `monitorSha256: 48d9aca4562f6c68767e3b8b102f33c5d2cc461a60c92660eb20b807418eabb0`)
 
 ## 별도 활용 사례 · 수업
 
@@ -102,7 +102,7 @@ node verify.mjs ui
 node verify.mjs device signal-replay-nano-kBLLht
 ```
 
-상태, 실제 SDK 응답, 브라우저 버전 및 검증한 HTML의 SHA-256은 [UI 실행 기록](evidence/ui.json)과 [기기 실행 기록](evidence/device.json)에 있다. [오늘](evidence/today-ko.png) · [영어 학습 장면](evidence/learning-en.png) · [태블릿 개인화](evidence/personalization-tablet.png) · [모바일 학습 장면](evidence/learning-mobile.png) · [실제 기기 설명](evidence/moment-on-device.png)
+11월 22일 초기 V1 프로토타입 아카이브의 상태, 실제 SDK 응답, 브라우저 버전(`Chrome 157.0.8103.80`) 및 당시 검증한 V1 HTML의 SHA-256은 [초기 V1 UI 실행 기록 (`build: 6e22af1a2780eea62f6ce90171384d28568a3a989f6312aceb596ef4f4c30810`)](evidence/ui.json)과 [초기 V1 Chrome 내장 Gemini Nano `on_device` 기기 실행 기록 (`build: d82f8950db76b366f37227cd2600dd36a737231d1c432e5364c9e5ea8e9a9732`)](evidence/device.json)에 보존되어 있다(현재 제출판 V2 `SynapBridge.html` `SHA-256: f5c2533d95024486d2249d8a5327593ed02fac3b7e259658e73ad2d801e558de`의 헤드리스 결정론적 폴백 E2E 영수증은 [evidence/monitor-e2e.json](evidence/monitor-e2e.json) 참조). [오늘](evidence/today-ko.png) · [영어 학습 장면](evidence/learning-en.png) · [태블릿 개인화](evidence/personalization-tablet.png) · [모바일 학습 장면](evidence/learning-mobile.png) · [실제 기기 설명](evidence/moment-on-device.png)
 
 | 11월 22일 직접 실행한 검증 | 결과 |
 | --- | --- |

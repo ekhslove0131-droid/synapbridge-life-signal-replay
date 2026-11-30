@@ -143,6 +143,24 @@ All synthetic evaluation benchmarks are reproducible via `npm run test:cohort` a
 1. **100% Literature-Aligned Synthetic Data (Zero Real Pediatric PII):** Every biosignal waveform (`src/data/research-replay.json`, `src/data/synthetic-cohort-75.json`) and 16kHz `.wav` utterance (`speech-replay/case-*.wav`) in this repository is deterministically synthesized from peer-reviewed pediatric wearable and EEG parameters (`E01–E05`). No human-subject data or pediatric PII is stored or transmitted.
 2. **Non-Diagnostic Decision Support:** SynapBridge Life is an educational and behavioral observation review tool, not a medical diagnostic device. It never issues deterministic clinical diagnoses; instead, it helps educators and caregivers separate autonomic pre-overload from task-specific linguistic effort and select the next safe classroom stepping stone (`Stair i+1`).
 
+### Verification Provenance & Artifact SHA-256 Lineage
+
+To ensure complete audit transparency without conflating local rule-based fallback checks with on-device neural weight execution, our verification receipts in [`evidence/`](evidence/) and [`hosting/VERIFICATION.md`](hosting/VERIFICATION.md) are strictly separated into three execution scopes:
+
+1. **(A) 2026-11-22 / 2026-11-23 Chrome Built-in Gemini Nano Execution Record (`InferenceSource.ON_DEVICE`):**
+   - Executed on desktop Windows Chrome `157.0.8103.80` with the built-in **Prompt API / Gemini Nano** weights active (`LanguageModel.availability() === "available"`) while the browser tab was taken offline (`navigator.onLine = false`).
+   - Verified Stage 1 `firebase/ai` `InferenceMode.PREFER_ON_DEVICE` local on-device inference (`source: "on_device"`) with zero external network requests on the initial verification builds:
+     - Standalone initial V1 build (`SHA-256: d82f8950db76b366f37227cd2600dd36a737231d1c432e5364c9e5ea8e9a9732`) → [`evidence/device.json`](evidence/device.json) & [`evidence/moment-on-device.png`](evidence/moment-on-device.png) (initial UI receipt: `SHA-256: 6e22af1a2780eea62f6ce90171384d28568a3a989f6312aceb596ef4f4c30810` in [`evidence/ui.json`](evidence/ui.json)).
+     - Initial hosted preview `synap-review-261123-a` (`Release ff6efacc007fe010`, `index.html` `SHA-256: 58b52e4df3d58b9bb480ff089655571f57d0b2adae8191a7608751e912da13d6`, `review.js` `SHA-256: c7e036e8d4bcb44c1816dd969c1e72ece6c35030b0eb3e35f24bd80ec00b70f7`) → documented in [`hosting/VERIFICATION.md`](hosting/VERIFICATION.md).
+2. **(B) Submission Offline / Headless Automated E2E (`verify-monitor.mjs` / `npm run test:e2e`):**
+   - Runs in standard headless Chromium `158.0.8127.37`, where Chrome's built-in Gemini Nano weights are not installed.
+   - Therefore, this automated suite verifies the **Local Deterministic Privacy Fallback (`on_device_fallback` / `DETERMINISTIC_FACT_SHEET_ACTIVE` / `hybrid_local_router`)**, structured `verifiedClinicalFacts` generation, 12 responsive viewports (`1536×1024` down to `320×568`), WCAG AA button contrast (`>= 4.5:1`), 100% EN/KO language separation, and 10-case time-series & calibration propagation with zero network requests.
+   - **Verified Artifact Match:** Committed standalone bundle [`SynapBridge.html`](SynapBridge.html) (`SHA-256: f5c2533d95024486d2249d8a5327593ed02fac3b7e259658e73ad2d801e558de`) matches `"build": "f5c2533d95024486d2249d8a5327593ed02fac3b7e259658e73ad2d801e558de"` in [`evidence/monitor-e2e.json`](evidence/monitor-e2e.json) **100%**.
+3. **(C) Submission Live Cloud Execution (`hosting/verify.mjs synap-review-261126-a cloud`):**
+   - Executed against the frozen live Firebase Hosting deployment (`synap-review-261126-a` · **`Release 30433d7b1b511ee4`**, `expireTime: 2026-12-29T07:49:48Z`, `https://signal-replay-demo--synap-review-261126-a-mxr6xvvv.web.app`).
+   - Verifies live **Firebase App Check (`ReCaptchaEnterpriseProvider`, HTTP 200 token exchange)**, Stage 1 `InferenceMode.PREFER_ON_DEVICE` privacy gate/fallback, and **Stage 2 `InferenceMode.ONLY_IN_CLOUD` (`gemini-3.5-flash-lite`, HTTP 200 × 3)** live 4-domain report generation and 3-part context-linked consultation (`step4LiveCloudVerified: true`, `step4ConsultationSource: "in_cloud"`).
+   - **Verified Artifact Match:** Live hosted `index.html` (`monitorSha256: 48d9aca4562f6c68767e3b8b102f33c5d2cc461a60c92660eb20b807418eabb0`) and `/review-ai/review.js` (`aiHash: e815ac0e397a9c0ce9ff7d3d56d0dcfb58c2ad75062200857a9a624aef0dabf3`) are recorded in [`evidence/live-cloud-30433d7b.json`](evidence/live-cloud-30433d7b.json) and [`hosting/VERIFICATION.md`](hosting/VERIFICATION.md).
+
 ### Clean-Room Quick Start (Standalone Build & Automated E2E Verification)
 
 ```bash

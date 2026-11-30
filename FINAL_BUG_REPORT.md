@@ -1,9 +1,14 @@
 # SynapBridge Life · 최종 버그리포트 및 결함 제거 검증서 (`FINAL_BUG_REPORT.md`)
 
 - **감사 일시:** 2026-11-29 KST
-- **대상 릴리스:** `Release c534bedc1d286dcf` (`https://signal-replay-demo--synap-review-261126-a-mxr6xvvv.web.app`, 만료일 `2026-12-29T02:19:14Z` / `--expires 30d`)
-- **번들 무결성 해시 (`monitorSha256`):** `26835218bf6e55e8428b22827fbd3445b9d6a408b0ad17502efe352aa43ddb31`
-- **자립형 오프라인 번들 해시 (`SynapBridge.html`):** `c31e7382ef108b7a49eb694c0dc3ef5ff8e30c669a9c463e389859312c42bd8e`
+- **현재 최종 동결 릴리스 (`HEAD`):** **`Release 30433d7b1b511ee4`** (`https://signal-replay-demo--synap-review-261126-a-mxr6xvvv.web.app`, 만료일 `2026-12-29T07:49:48Z` / `--expires 30d`)
+- **현재 라이브 호스팅 번들 해시 (`monitorSha256` / `aiHash`):** `48d9aca4562f6c68767e3b8b102f33c5d2cc461a60c92660eb20b807418eabb0` / `e815ac0e397a9c0ce9ff7d3d56d0dcfb58c2ad75062200857a9a624aef0dabf3` ([`evidence/live-cloud-30433d7b.json`](evidence/live-cloud-30433d7b.json))
+- **현재 저장소 자립형 오프라인 번들 해시 ([`SynapBridge.html`](SynapBridge.html)):** **`f5c2533d95024486d2249d8a5327593ed02fac3b7e259658e73ad2d801e558de`** ([`evidence/monitor-e2e.json`](evidence/monitor-e2e.json) `"build"` 필드와 **100% 일치**)
+- **직전 6대 버그 픽스 시점 중간 릴리스 (계보 보존):** `Release c534bedc1d286dcf` (`monitorSha256: 26835218bf6e55e8428b22827fbd3445b9d6a408b0ad17502efe352aa43ddb31`, 당시 `SynapBridge.html`: `c31e7382ef108b7a49eb694c0dc3ef5ff8e30c669a9c463e389859312c42bd8e` → 이후 커밋 `839fa02`에서 Stage 1 `verifiedClinicalFacts` 가드 및 Stage 2 프롬프트 정밀화가 반영되어 현재 `HEAD` 해시 `f5c2533d...` / `48d9aca4...`로 최종 동결됨)
+- **검증 범위 구분:**
+  - **(A) Chrome Built-in Gemini Nano 온디바이스 추론 증적:** 2026-11-22/23 데스크톱 Chrome `157.0.8103.80`(`Prompt API` 활성 환경) 초기 빌드에서 검증·보존 ([`evidence/device.json`](evidence/device.json), `SHA-256: d82f8950db76b366f37227cd2600dd36a737231d1c432e5364c9e5ea8e9a9732`).
+  - **(B) 제출판 헤드리스 자동화 E2E (`verify-monitor.mjs`):** 내장 Nano 가중치가 없는 헤드리스 Chromium(`158.0.8127.37`)에서 로컬 결정론적 대체 경로(Deterministic Privacy Fallback) 및 12개 뷰포트·명도비·시계열 정합성을 검증 ([`evidence/monitor-e2e.json`](evidence/monitor-e2e.json), `SHA-256: f5c2533d95024486d2249d8a5327593ed02fac3b7e259658e73ad2d801e558de`).
+  - **(C) 제출판 라이브 클라우드 실호출 (`hosting/verify.mjs ... cloud`):** Firebase App Check 인증 하에 Stage 1 폴백 및 Stage 2 `ONLY_IN_CLOUD`(`gemini-3.5-flash-lite`) 4대 영역 리포트·3단 상담 실호출 검증 ([`evidence/live-cloud-30433d7b.json`](evidence/live-cloud-30433d7b.json), `monitorSha256: 48d9aca4562f6c68767e3b8b102f33c5d2cc461a60c92660eb20b807418eabb0`).
 - **최종 판정:** **잔존 P0 = 0건 / 잔존 P1 = 0건 / 잔존 P2 = 0건 (최종 오픈소스 릴리스 승인)**
 
 ---
